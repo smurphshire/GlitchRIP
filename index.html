@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GlitchRip // Glitch Image Studio</title>
+<title>GlitchRIP // Glitch FX Raster Image Processing Studio</title>
 <style>
   :root {
     --bg-dark: #0d0e12;
@@ -200,6 +200,18 @@
 
   select:focus, input[type="text"]:focus {
     border-color: var(--accent);
+  }
+
+  textarea {
+    width: 100%;
+    resize: vertical;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 7px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    outline: none;
   }
 
   .btn {
@@ -439,8 +451,9 @@
   details.effect-group[open] summary{border-bottom:none;color:var(--text-main)}
   .group-body{padding:2px 2px 16px;gap:13px}
   .btn{border-radius:6px;background:var(--bg-card)}
-  .btn-primary{background:var(--accent);border-color:var(--accent)}
-  .btn-primary:hover{background:#7dffb0;color:#04100a}
+  .btn-primary{background:#22c96d;border-color:#22c96d}
+  .btn-primary:hover{background:#35dc80;color:#04100a}
+  textarea{background:var(--bg-card);border-color:var(--border);color:var(--text-main)}
   .btn-danger{color:#ff7d94;border-color:var(--border)}
   input[type=range]{height:3px;background:var(--border)}
   input[type=range]::-webkit-slider-thumb{width:12px;height:12px;border:none;box-shadow:0 0 0 3px rgba(45,255,136,.15)}
@@ -463,6 +476,7 @@
   .tb-group{display:flex;align-items:center;gap:6px}
   #topbar .btn{padding:6px 10px}
   #topbar select,#seedInput{width:auto;background:var(--bg-card);border:1px solid var(--border);color:var(--text-main);padding:6px 8px;border-radius:6px;font-size:12px;outline:none}
+  #exportSuffix{width:128px;background:var(--bg-card);border:1px solid var(--border);color:var(--text-main);padding:6px 8px;border-radius:6px;font-size:12px;outline:none}
   #seedInput{width:78px;font-family:monospace}
   #zoomLabel{font-family:monospace;font-size:11px;color:var(--text-muted);min-width:38px;text-align:center}
   .btn:disabled{opacity:.35;pointer-events:none}
@@ -702,9 +716,9 @@
         </div>
       </details>
 
-      <!-- 4. SLICE TEAR -->
+      <!-- PIXEL SCATTER, FILM GRAIN, AND SLICE / TEAR -->
       <details class="effect-group" data-stage="random">
-        <summary><span>Slice, Tear, & Noise FX</span><span class="sw"><input type="checkbox" class="stage-toggle" id="en_random"></span></summary>
+        <summary><span>Pixel Scatter FX</span><span class="sw"><input type="checkbox" class="stage-toggle" id="en_random"></span></summary>
         <div class="group-body">
           <div class="control-row">
             <div class="control-header"><span>Effect Mix</span><span class="control-val" id="mix_randomVal">100%</span></div>
@@ -724,17 +738,41 @@
             </div>
             <input type="range" id="scatterRadius" min="1" max="100" value="15">
           </div>
-          <div class="control-row">
-            <div class="control-header">
-              <span>Digital Grain / Noise</span>
-              <span class="control-val" id="noiseVal">0</span>
+          <div class="tool-mask-container" id="randomMaskWrapper">
+            <span class="mask-title">Pixel Scatter Color Target</span>
+            <div class="toggle-pill scope-toggle" data-tool="random">
+              <button type="button" data-mode="global" class="active">Global</button>
+              <button type="button" data-mode="color">Color Range</button>
             </div>
-            <input type="range" id="pixelNoise" min="0" max="150" value="0">
+            <div class="tool-color-fields hidden" id="randomColorFields">
+              <div class="color-picker-row">
+                <input type="color" id="randomColor" value="#ffff00">
+                <button class="btn eyedropper-btn" data-target="random" style="flex:1; padding:4px 8px; font-size:11px;">Sample Canvas</button>
+              </div>
+              <div class="control-row" style="margin-top:4px;">
+                <div class="control-header"><span>Tolerance</span><span class="control-val" id="randomToleranceVal">65</span></div>
+                <input type="range" id="randomTolerance" min="5" max="200" value="65">
+              </div>
+            </div>
           </div>
-          <div class="control-row">
-            <div class="control-header"><span>Grain Type</span></div>
-            <select id="noiseType"><option value="mono">Monochrome</option><option value="color">Color (per channel)</option></select>
-          </div>
+        </div>
+      </details>
+
+      <details class="effect-group" data-stage="grain">
+        <summary><span>Film Grain FX</span><span class="sw"><input type="checkbox" class="stage-toggle" id="en_grain"></span></summary>
+        <div class="group-body">
+          <div class="control-row"><div class="control-header"><span>Effect Mix</span><span class="control-val" id="mix_grainVal">100%</span></div><input type="range" id="mix_grain" min="0" max="100" value="100"></div>
+          <div class="control-row"><div class="control-header"><span>Grain Amount</span><span class="control-val" id="noiseVal">0</span></div><input type="range" id="pixelNoise" min="0" max="150" value="0"></div>
+          <div class="control-row"><div class="control-header"><span>Grain Type</span></div><select id="noiseType"><option value="mono">Monochrome</option><option value="color">Color (per channel)</option><option value="pink">Pink / Film</option><option value="blue">Blue / Fine</option><option value="coarse">Coarse Grain</option></select></div>
+          <label class="checkbox-row"><span>Vignette Mask (edges only)</span><input type="checkbox" id="grainVignette"></label>
+          <div class="control-row"><div class="control-header"><span>Vignette Falloff</span><span class="control-val" id="grainVignetteVal">65%</span></div><input type="range" id="grainVignetteAmount" min="0" max="100" value="65"></div>
+        </div>
+      </details>
+
+      <details class="effect-group" data-stage="slice">
+        <summary><span>Slice & Tear FX</span><span class="sw"><input type="checkbox" class="stage-toggle" id="en_slice"></span></summary>
+        <div class="group-body">
+          <div class="control-row"><div class="control-header"><span>Effect Mix</span><span class="control-val" id="mix_sliceVal">100%</span></div><input type="range" id="mix_slice" min="0" max="100" value="100"></div>
           <div class="control-row">
             <div class="control-header">
               <span>Slice Tear · Count</span>
@@ -759,28 +797,10 @@
             <input type="range" id="sliceChroma" min="0" max="100" value="0">
           </div>
 
-          <!-- Tool Isolation Mask Block -->
-          <div class="tool-mask-container" id="randomMaskWrapper">
-            <span class="mask-title">Randomization Color Target</span>
-            <div class="toggle-pill scope-toggle" data-tool="random">
-              <button type="button" data-mode="global" class="active">Global</button>
-              <button type="button" data-mode="color">Color Range</button>
-            </div>
-            <div class="tool-color-fields hidden" id="randomColorFields">
-              <div class="color-picker-row">
-                <input type="color" id="randomColor" value="#ffff00">
-                <button class="btn eyedropper-btn" data-target="random" style="flex:1; padding:4px 8px; font-size:11px;">Sample Canvas</button>
-              </div>
-              <div class="control-row" style="margin-top:4px;">
-                <div class="control-header"><span>Tolerance</span><span class="control-val" id="randomToleranceVal">65</span></div>
-                <input type="range" id="randomTolerance" min="5" max="200" value="65">
-              </div>
-            </div>
-          </div>
         </div>
       </details>
 
-      <!-- 5. TEXTURE DISTORTION -->
+      <!-- 5. PROCEDURAL TEXTURE -->
       <details class="effect-group" data-stage="texture">
         <summary><span>Texture Overlay FX</span><span class="sw"><input type="checkbox" class="stage-toggle" id="en_texture"></span></summary>
         <div class="group-body">
@@ -790,23 +810,32 @@
           </div>
           <p class="offline-note">Procedural textures are generated locally in your browser.</p>
           <div class="control-row">
-            <div class="control-header"><span>Fractal Pattern</span></div>
+            <div class="control-header"><span>Texture Pattern</span></div>
             <select id="texturePattern">
               <option value="mandelbrot">Mandelbrot</option>
               <option value="julia">Julia Set</option>
               <option value="burning-ship">Burning Ship</option>
               <option value="plasma">Fractal Plasma</option>
+              <option value="value-noise">Value Noise</option>
+              <option value="perlin">Gradient / Perlin Noise</option>
+              <option value="simplex">Simplex-style Noise</option>
+              <option value="fbm">Fractal Brownian Motion</option>
+              <option value="ridged">Ridged Multifractal</option>
+              <option value="billow">Billow Clouds</option>
+              <option value="turbulence">Turbulence</option>
+              <option value="warped">Domain-warped Marble</option>
+              <option value="voronoi">Worley / Voronoi Cells</option>
+              <option value="cracks">Voronoi Cracks</option>
+              <option value="moire">Sine Interference / Moiré</option>
+              <option value="truchet">Truchet Labyrinth</option>
+              <option value="weave">Woven Grid</option>
+              <option value="brick">Offset Brick Grid</option>
+              <option value="halftone">Halftone Stipple</option>
+              <option value="scratches">Brushed Scratches</option>
+              <option value="hex">Hexagonal Lattice</option>
             </select>
           </div>
           <div class="control-row">
-            <div class="control-header"><span>Texture Effect</span></div>
-            <select id="textureMode">
-              <option value="blend">Blend Texture</option>
-              <option value="randomize">Randomize Pixel Colors</option>
-              <option value="stack">Stack Mid-tones Upward</option>
-            </select>
-          </div>
-          <div class="control-row" id="textureBlendControls">
             <div class="control-header"><span>Blend Mode</span></div>
             <select id="textureBlendMode">
               <option value="screen">Screen</option>
@@ -831,20 +860,6 @@
               <span class="control-val" id="textureStrengthVal">0%</span>
             </div>
             <input type="range" id="textureStrength" min="0" max="100" value="0">
-          </div>
-          <div class="control-row" id="textureThresholdControl">
-            <div class="control-header">
-              <span>Mid-tone Range / Random Threshold</span>
-              <span class="control-val" id="textureThresholdVal">24%</span>
-            </div>
-            <input type="range" id="textureThreshold" min="5" max="45" value="24">
-          </div>
-          <div class="control-row hidden" id="textureStackControls">
-            <div class="control-header">
-              <span>Stack Height</span>
-              <span class="control-val" id="textureStackHeightVal">3px</span>
-            </div>
-            <input type="range" id="textureStackHeight" min="1" max="12" value="3">
           </div>
         </div>
       </details>
@@ -1072,7 +1087,7 @@
           </div>
           <div class="control-row">
             <div class="control-header"><span>Corruption Style</span></div>
-            <select id="blockMode"><option value="mixed">Mixed</option><option value="shift">Displace Blocks</option><option value="smear">Smear Blocks</option><option value="crush">Color Crush</option></select>
+            <select id="blockMode"><option value="mixed">Mixed</option><option value="shift">Displace Blocks</option><option value="smear">Smear Blocks</option><option value="crush">Color Crush</option><option value="color-drop">Color Drop (Grayscale Blocks)</option></select>
           </div>
           <div class="control-row">
             <div class="control-header"><span>Block Size</span><span class="control-val" id="blockSizeVal">32px</span></div>
@@ -1113,10 +1128,70 @@
             <div class="control-header"><span>Wave Angle</span><span class="control-val" id="waveAngleVal">0°</span></div>
             <input type="range" id="waveAngle" min="0" max="360" value="0">
           </div>
+          <div class="control-row hidden" id="rippleCenterControls">
+            <div class="control-header"><span>Ripple Center X</span><span class="control-val" id="waveCenterXVal">50%</span></div>
+            <input type="range" id="waveCenterX" min="0" max="100" value="50">
+            <div class="control-header"><span>Ripple Center Y</span><span class="control-val" id="waveCenterYVal">50%</span></div>
+            <input type="range" id="waveCenterY" min="0" max="100" value="50">
+          </div>
           <div class="control-row">
             <div class="control-header"><span>Turbulence</span><span class="control-val" id="waveTurbVal">25%</span></div>
             <input type="range" id="waveTurb" min="0" max="100" value="25">
           </div>
+        </div>
+      </details>
+
+      <details class="effect-group" data-stage="bokeh">
+        <summary><span>Bokeh Blur FX</span><span class="sw"><input type="checkbox" class="stage-toggle" id="en_bokeh"></span></summary>
+        <div class="group-body">
+          <div class="control-row"><div class="control-header"><span>Effect Mix</span><span class="control-val" id="mix_bokehVal">60%</span></div><input type="range" id="mix_bokeh" min="0" max="100" value="60"></div>
+          <div class="control-row"><div class="control-header"><span>Blur Radius</span><span class="control-val" id="bokehRadiusVal">12px</span></div><input type="range" id="bokehRadius" min="2" max="60" value="12"></div>
+          <div class="control-row"><div class="control-header"><span>Overlay Shape</span></div><select id="bokehShape"><option value="circle" selected>Circle</option><option value="square">Square</option><option value="heart">Heart</option><option value="triangle">Triangle</option><option value="star">Star</option></select></div>
+          <label class="checkbox-row"><span>Random rotation per shape</span><input type="checkbox" id="bokehRandomRotation" checked></label>
+          <div class="control-row"><div class="control-header"><span>Highlight Threshold</span><span class="control-val" id="bokehThresholdVal">68%</span></div><input type="range" id="bokehThreshold" min="0" max="100" value="68"></div>
+          <div class="control-row"><div class="control-header"><span>Highlight Gain</span><span class="control-val" id="bokehGainVal">2.0×</span></div><input type="range" id="bokehGain" min="1" max="50" value="20"></div>
+          <div class="control-row"><div class="control-header"><span>Edge Ring Intensity</span><span class="control-val" id="bokehRingVal">45%</span></div><input type="range" id="bokehRing" min="0" max="100" value="45"></div>
+          <div class="control-row"><div class="control-header"><span>Chromatic Fringing</span><span class="control-val" id="bokehFringeVal">0px</span></div><input type="range" id="bokehFringe" min="0" max="8" value="0"></div>
+          <label class="checkbox-row"><span>Scatter highlight shapes</span><input type="checkbox" id="bokehScatter" checked></label>
+          <div class="control-row"><div class="control-header"><span>Scatter Spread</span><span class="control-val" id="bokehSpreadVal">30px</span></div><input type="range" id="bokehSpread" min="0" max="160" value="30"></div>
+        </div>
+      </details>
+
+      <details class="effect-group" data-stage="bitbreaker">
+        <summary><span>Bit Breaker FX</span><span class="sw"><input type="checkbox" class="stage-toggle" id="en_bitbreaker"></span></summary>
+        <div class="group-body">
+          <div class="control-row"><div class="control-header"><span>Effect Mix</span><span class="control-val" id="mix_bitbreakerVal">100%</span></div><input type="range" id="mix_bitbreaker" min="0" max="100" value="100"></div>
+          <div class="control-row"><div class="control-header"><span>Bit Operation</span></div><select id="bitMode"><option value="planes">Bit-Plane Swap / Invert</option><option value="bytes">Byte Order</option><option value="logic">Coordinate XOR / AND / OR</option><option value="stride">Buffer Stride Misalignment</option></select></div>
+          <div class="tool-mask-container bit-mode-controls" id="bitPlaneControls">
+            <span class="mask-title">Bit-Plane Settings</span>
+            <div class="control-row"><div class="control-header"><span>Bit Plane</span><span class="control-val" id="bitPlaneVal">4</span></div><input type="range" id="bitPlane" min="0" max="7" value="4"></div>
+            <label class="checkbox-row"><span>Swap selected plane with MSB</span><input type="checkbox" id="bitSwap" checked></label>
+            <label class="checkbox-row"><span>Invert selected plane</span><input type="checkbox" id="bitInvert"></label>
+          </div>
+          <div class="tool-mask-container bit-mode-controls hidden" id="bitByteControls">
+            <span class="mask-title">Byte-Order Settings</span>
+            <div class="control-row"><div class="control-header"><span>Channel Mapping</span></div><select id="bitByteOrder"><option value="bgr">Swap red / blue</option><option value="rotate">Rotate RGB channels</option><option value="rgb565">Quantize as RGB565</option></select></div>
+          </div>
+          <div class="tool-mask-container bit-mode-controls hidden" id="bitLogicControls">
+            <span class="mask-title">Coordinate Logic Settings</span>
+            <div class="control-row"><div class="control-header"><span>Logic Operator</span></div><select id="bitOperator"><option value="xor">XOR</option><option value="and">AND</option><option value="or">OR</option></select></div>
+            <div class="control-row"><div class="control-header"><span>Logic Threshold</span><span class="control-val" id="bitThresholdVal">24</span></div><input type="range" id="bitThreshold" min="1" max="255" value="24"></div>
+          </div>
+          <div class="tool-mask-container bit-mode-controls hidden" id="bitStrideControls">
+            <span class="mask-title">Buffer-Stride Settings</span>
+            <div class="control-row"><div class="control-header"><span>Stride Offset</span><span class="control-val" id="bitStrideVal">3px</span></div><input type="range" id="bitStride" min="-64" max="64" value="3"></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="effect-group" data-stage="analog">
+        <summary><span>Analog Anomalies FX</span><span class="sw"><input type="checkbox" class="stage-toggle" id="en_analog"></span></summary>
+        <div class="group-body">
+          <div class="control-row"><div class="control-header"><span>Effect Mix</span><span class="control-val" id="mix_analogVal">100%</span></div><input type="range" id="mix_analog" min="0" max="100" value="100"></div>
+          <div class="control-row"><div class="control-header"><span>Analog Artifact</span></div><select id="analogMode"><option value="rutt">Rutt-Etra Scanline Displacement</option><option value="sync">Sync-Pulse Jitter</option><option value="shadow">CRT Shadow Mask / Bloom</option></select></div>
+          <div class="control-row"><div class="control-header"><span>Artifact Strength</span><span class="control-val" id="analogAmountVal">50%</span></div><input type="range" id="analogAmount" min="0" max="100" value="50"></div>
+          <div class="control-row"><div class="control-header"><span>Signal Frequency</span><span class="control-val" id="analogFrequencyVal">6</span></div><input type="range" id="analogFrequency" min="1" max="24" value="6"></div>
+          <div class="control-row"><div class="control-header"><span>Sync Jitter</span><span class="control-val" id="analogJitterVal">50%</span></div><input type="range" id="analogJitter" min="0" max="100" value="50"></div>
         </div>
       </details>
 
@@ -1200,7 +1275,7 @@
           </div>
           <div class="control-row">
             <div class="control-header"><span>Method</span></div>
-            <select id="ditherMode"><option value="fs">Floyd–Steinberg</option><option value="bayer4">Bayer 4×4</option><option value="bayer8">Bayer 8×8</option><option value="halftone">Halftone Dots</option></select>
+            <select id="ditherMode"><option value="fs">Floyd–Steinberg</option><option value="atkinson">Atkinson</option><option value="bayer4">Bayer 4×4</option><option value="bayer8">Bayer 8×8</option><option value="bayer16">Bayer 16×16</option><option value="halftone">Halftone Dots</option></select>
           </div>
           <div class="control-row">
             <div class="control-header"><span>Levels per Channel</span><span class="control-val" id="ditherLevelsVal">2</span></div>
@@ -1211,6 +1286,8 @@
             <input type="range" id="ditherSize" min="1" max="24" value="3">
           </div>
           <label class="checkbox-row"><span>Single-ink mode</span><input type="checkbox" id="ditherMono"></label>
+          <label class="checkbox-row"><span>Ignore near-black</span><input type="checkbox" id="ditherIgnoreBlack"></label>
+          <div class="control-row"><div class="control-header"><span>Black Tolerance</span><span class="control-val" id="ditherBlackToleranceVal">12</span></div><input type="range" id="ditherBlackTolerance" min="0" max="100" value="12"></div>
           <div class="control-row"><div class="control-header"><span>Ink Color</span></div><input type="color" id="ditherInk" value="#2dff88" style="width:100%;height:30px;"></div>
         </div>
       </details>
@@ -1433,6 +1510,10 @@
             </div>
             <input type="range" id="doubleOpacity" min="0" max="100" value="50">
           </div>
+          <details class="tool-mask-container" id="doubleFxPanel">
+            <summary class="mask-title">Glitch FX on Secondary Image</summary>
+            <div class="group-body"><label class="checkbox-row"><span>Enable selected FX on secondary image</span><input type="checkbox" id="doubleFxEnabled"></label><div id="doubleFxStages"></div></div>
+          </details>
         </div>
       </details>
 
@@ -1462,7 +1543,7 @@
         <div class="group-body">
           <div class="control-row">
             <div class="control-header"><span>Text Content</span></div>
-            <input type="text" id="textContent" placeholder="Enter text...">
+            <textarea id="textContent" rows="3" placeholder="Enter text..."></textarea>
           </div>
           <div class="btn-grid">
             <div class="control-row">
@@ -1496,10 +1577,11 @@
               <input type="range" id="textY" min="0" max="100" value="50">
             </div>
           </div>
-          <label class="checkbox-row">
-            <span>RGB Text Glitch Shadow</span>
-            <input type="checkbox" id="textGlitch" checked>
-          </label>
+          <div class="control-row"><div class="control-header"><span>Justification</span></div><select id="textAlign"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div>
+          <details class="tool-mask-container" id="textGlitchPanel">
+            <summary class="mask-title">Glitch FX on Text</summary>
+            <div class="group-body"><label class="checkbox-row"><span>Enable selected FX on text</span><input type="checkbox" id="textFxEnabled"></label><div id="textGlitchStages"></div></div>
+          </details>
         </div>
       </details>
 
@@ -1535,27 +1617,34 @@
       </details>
       
 
-      <!-- 9. EXPORT HIGH-RES -->
+      <!-- IMAGE EXPORT -->
       <details class="effect-group" open>
-        <summary>Export</summary>
+        <summary>Export IMG</summary>
         <div class="group-body">
           <div class="btn-grid-3">
-            <button class="btn btn-primary" onclick="exportImage('png')">PNG</button>
-            <button class="btn btn-primary" onclick="exportImage('jpg')">JPG</button>
-            <button class="btn btn-primary" onclick="exportPDF()">PDF</button>
+            <button class="btn btn-primary" id="exportPngBtn">PNG</button>
+            <button class="btn btn-primary" id="exportJpgBtn">JPG</button>
+            <button class="btn btn-primary" id="exportPdfBtn">PDF</button>
           </div>
           <div class="control-row">
             <div class="control-header"><span>Export Scale</span></div>
-            <select id="exportScale" data-nosave><option value="0.5">50%</option><option value="1" selected>100% (source size)</option><option value="2">200% (max 6000px)</option></select>
+            <select id="exportScale" data-nosave><option value="0.5">50%</option><option value="1" selected>100% (source size)</option><option value="2">200%</option><option value="2.5">250% (max 8000px)</option></select>
           </div>
           <div class="control-row">
             <div class="control-header"><span>JPG Quality</span><span class="control-val" id="exportQualityVal">92%</span></div>
             <input type="range" id="exportQuality" data-nosave min="50" max="100" value="92">
           </div>
+        </div>
+      </details>
+
+      <!-- VIDEO EXPORT -->
+      <details class="effect-group">
+        <summary>Export VID</summary>
+        <div class="group-body">
           <hr style="border:0;border-top:1px solid var(--border);">
           <div class="control-row">
-            <div class="control-header"><span>Animation Length</span><span class="control-val" id="animDurationVal">3s</span></div>
-            <input type="range" id="animDuration" data-nosave min="1" max="6" value="3">
+            <div class="control-header"><span>Animation Length</span><span class="control-val" id="animDurationVal">5s</span></div>
+            <input type="range" id="animDuration" data-nosave min="1" max="12" value="5">
           </div>
           <div class="control-row">
             <div class="control-header"><span>Frame Rate</span><span class="control-val" id="animFpsVal">12 fps</span></div>
@@ -1564,18 +1653,17 @@
           
           <div class="control-row">
             <div class="control-header"><span>Video Format</span></div>
-            <select id="animFormat" data-nosave><option value="webm">WebM (VP9 / VP8)</option><option value="mp4">MP4 (H.264)</option><option value="mov">MOV (H.264, QuickTime)</option></select>
+            <select id="animFormat" data-nosave><option value="mp4">MP4 (H.264)</option><option value="mov">MOV (H.264, QuickTime)</option><option value="webm">WebM (VP9 / VP8)</option></select>
           </div>
           <div class="control-row">
             <div class="control-header"><span>Animated Glitch Density</span></div>
             <select id="animSeedMode" data-nosave><option value="frame">Re-roll every frame</option><option value="four">Re-roll every 4 frames (stutter)</option><option value="hold">Never (smooth)</option></select>
           </div>
           <label class="checkbox-row"><span>Engage Full Distortion Flux</span><input type="checkbox" id="animMotion" data-nosave checked></label>
-          <div class="control-row">
+          <div class="control-row" id="animStartControl">
             <div class="control-header"><span>Loop Start Offset</span><span class="control-val" id="animStartVal">12%</span></div>
             <input type="range" id="animStart" data-nosave min="0" max="50" value="12">
           </div>
-          <div class="pmsg"></div>
           <button class="btn btn-primary" id="webmBtn">Record Glitch Animation</button>
         </div>
       </details>
@@ -1592,6 +1680,7 @@
       </div>
       <div class="status-info" id="resolutionDisplay">NO IMAGE LOADED</div>
       <div class="tb-group">
+        <input type="text" id="exportSuffix" value="GlitchRip" maxlength="64" aria-label="Export filename prefix" title="Export filename prefix" placeholder="Filename">
         <button class="btn" id="origBtn" title="Hold to compare with original (or hold O)">Original</button>
         <select id="previewQ" title="Preview quality (export is always full quality)">
           <option value="fast">Preview: Fast</option><option value="balanced">Preview: Balanced</option><option value="full" selected>Preview: Full</option>
@@ -1630,6 +1719,7 @@
   // State Management 
   const state = {
     baseImg: null,
+    baseFile: null,
     secondImg: null,
     seed: 1337,
     masterOverride: 'none', // 'none' | 'force-global' | 'force-color'
@@ -1674,6 +1764,55 @@
     const fieldHeight = Math.max(1, Math.round(height * factor));
     const values = new Float32Array(fieldWidth * fieldHeight);
     const maxIterations = 32;
+    const hexRoot3 = Math.sqrt(3), hexRadius = 1 / hexRoot3;
+    const hexHalfWidth = hexRoot3 * hexRadius / 2;
+    const hexRowHeight = hexRadius * 1.5;
+    const hexScaleX = zoom * 5 * fieldWidth / Math.max(fieldWidth, fieldHeight);
+    const hexScaleY = zoom * 5 * fieldHeight / Math.max(fieldWidth, fieldHeight);
+    const hexLineWidth = Math.max(hexScaleX / fieldWidth, hexScaleY / fieldHeight) * 0.7;
+    const hash = (x, y) => {
+      const n = Math.sin(x * 127.1 + y * 311.7 + 74.7) * 43758.5453;
+      return n - Math.floor(n);
+    };
+    const smooth = t => t * t * (3 - 2 * t);
+    const valueNoise = (x, y) => {
+      const ix = Math.floor(x), iy = Math.floor(y), fx = smooth(x - ix), fy = smooth(y - iy);
+      const a = hash(ix, iy), b = hash(ix + 1, iy), c = hash(ix, iy + 1), d = hash(ix + 1, iy + 1);
+      return (a + (b - a) * fx) * (1 - fy) + (c + (d - c) * fx) * fy;
+    };
+    const gradientNoise = (x, y) => {
+      const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
+      const dot = (gx, gy, px, py) => {
+        const a = hash(gx, gy) * Math.PI * 2;
+        return Math.cos(a) * px + Math.sin(a) * py;
+      };
+      const u = smooth(fx), v = smooth(fy);
+      const a = dot(ix, iy, fx, fy), b = dot(ix + 1, iy, fx - 1, fy);
+      const c = dot(ix, iy + 1, fx, fy - 1), d = dot(ix + 1, iy + 1, fx - 1, fy - 1);
+      return Math.max(0, Math.min(1, 0.5 + ((a + (b - a) * u) * (1 - v) + (c + (d - c) * u) * v) * 0.9));
+    };
+    const fractal = (x, y, kind) => {
+      let sum = 0, amp = 0.5, norm = 0;
+      for (let octave = 0; octave < 5; octave++) {
+        let n = gradientNoise(x, y);
+        if (kind === 'ridged') n = 1 - Math.abs(n * 2 - 1);
+        else if (kind === 'billow') n = Math.abs(n * 2 - 1);
+        else if (kind === 'turbulence') n = Math.abs(n * 2 - 1);
+        sum += n * amp; norm += amp; x *= 2.03; y *= 2.03; amp *= 0.5;
+      }
+      return sum / norm;
+    };
+    const cellular = (x, y) => {
+      const ix = Math.floor(x), iy = Math.floor(y);
+      let first = Infinity, second = Infinity;
+      for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) {
+        const cx = ix + ox, cy = iy + oy;
+        const px = cx + hash(cx, cy), py = cy + hash(cx + 19.1, cy + 7.7);
+        const d = Math.hypot(x - px, y - py);
+        if (d < first) { second = first; first = d; } else if (d < second) second = d;
+      }
+      return [Math.min(1, first / 1.4), Math.min(1, (second - first) * 2.2)];
+    };
 
     for (let y = 0; y < fieldHeight; y++) {
       const ny = fieldHeight === 1 ? 0.5 : y / (fieldHeight - 1);
@@ -1681,7 +1820,67 @@
         const nx = fieldWidth === 1 ? 0.5 : x / (fieldWidth - 1);
         let value;
 
-        if (pattern === 'plasma') {
+        const gx = nx * zoom * 5, gy = ny * zoom * 5;
+        if (pattern === 'value-noise') {
+          value = valueNoise(gx, gy);
+        } else if (pattern === 'perlin' || pattern === 'simplex') {
+          value = gradientNoise(gx, gy);
+        } else if (pattern === 'fbm' || pattern === 'ridged' || pattern === 'billow' || pattern === 'turbulence') {
+          value = fractal(gx, gy, pattern);
+        } else if (pattern === 'warped') {
+          const wx = valueNoise(gx * 0.45, gy * 0.45), wy = valueNoise(gx * 0.45 + 31, gy * 0.45 + 17);
+          value = gradientNoise(gx + (wx - 0.5) * 7, gy + (wy - 0.5) * 7);
+        } else if (pattern === 'voronoi' || pattern === 'cracks') {
+          const cell = cellular(gx, gy);
+          value = pattern === 'cracks' ? 1 - Math.min(1, cell[1] * 8) : cell[0];
+        } else if (pattern === 'moire') {
+          value = (Math.sin(gx * 2.1 + gy * 0.35) * Math.sin(gy * 2.1 - gx * 0.35) + 1) / 2;
+        } else if (pattern === 'truchet') {
+          const tx = gx % 1, ty = gy % 1, flip = hash(Math.floor(gx), Math.floor(gy)) > 0.5;
+          const d = flip ? Math.abs(Math.hypot(tx, ty) - 0.72) : Math.abs(Math.hypot(1 - tx, ty) - 0.72);
+          value = d < 0.09 ? 0.95 : 0.12;
+        } else if (pattern === 'weave') {
+          const u = gx * 2, v = gy * 2, horizontal = Math.abs(Math.sin(v * Math.PI)) < 0.18;
+          const vertical = Math.abs(Math.sin(u * Math.PI)) < 0.18;
+          value = horizontal || vertical ? ((Math.floor(u) + Math.floor(v)) % 2 ? 0.78 : 0.18) : 0.5;
+        } else if (pattern === 'brick') {
+          const row = Math.floor(gy), bx = gx + (row % 2) * 0.5;
+          value = Math.min(Math.abs((bx % 1) - 0.5), Math.abs((gy % 1) - 0.5)) < 0.035 ? 0.08 : 0.78;
+        } else if (pattern === 'halftone') {
+          const d = Math.hypot((gx % 1) - 0.5, (gy % 1) - 0.5);
+          value = d < 0.15 + valueNoise(gx * 0.3, gy * 0.3) * 0.25 ? 0.9 : 0.12;
+        } else if (pattern === 'scratches') {
+          const stripe = Math.abs(Math.sin(gx * 11 + valueNoise(gx * 0.2, gy * 0.4) * 5));
+          value = stripe < 0.12 ? 0.92 : 0.25 + valueNoise(gx * 0.5, gy * 3) * 0.35;
+        } else if (pattern === 'hex') {
+          const x = nx * hexScaleX, y = ny * hexScaleY;
+          const rowGuess = Math.round(y / hexRowHeight);
+          let closestX = 0, closestY = 0, closestDistance = Infinity;
+
+          // A staggered triangular center grid gives regular pointy-top hexagons.
+          for (let row = rowGuess - 1; row <= rowGuess + 1; row++) {
+            const rowOffset = ((row % 2) + 2) % 2 ? 0.5 : 0;
+            const colGuess = Math.round(x - rowOffset);
+            for (let col = colGuess - 1; col <= colGuess + 1; col++) {
+              const centerX = col + rowOffset;
+              const centerY = row * hexRowHeight;
+              const dx = x - centerX, dy = y - centerY;
+              const distance = dx * dx + dy * dy;
+              if (distance < closestDistance) {
+                closestDistance = distance;
+                closestX = centerX;
+                closestY = centerY;
+              }
+            }
+          }
+
+          const dx = Math.abs(x - closestX), dy = Math.abs(y - closestY);
+          const edgeDistance = Math.min(
+            hexHalfWidth - dx,
+            hexHalfWidth - dx / 2 - hexRoot3 * dy / 2
+          );
+          value = edgeDistance < hexLineWidth ? 0.95 : 0.16;
+        } else if (pattern === 'plasma') {
           value = (Math.sin(nx * 18 * zoom + Math.cos(ny * 9 * zoom)) +
             Math.cos(ny * 15 * zoom + Math.sin(nx * 11 * zoom)) + 2) / 4;
         } else {
@@ -1790,15 +1989,19 @@
     });
   });
 
-  function updateTextureControlVisibility() {
-    const mode = document.getElementById('textureMode').value;
-    document.getElementById('textureBlendControls').classList.toggle('hidden', mode !== 'blend');
-    document.getElementById('textureThresholdControl').classList.toggle('hidden', mode === 'blend');
-    document.getElementById('textureStackControls').classList.toggle('hidden', mode !== 'stack');
+  function updateRippleCenterVisibility() {
+    $('rippleCenterControls').classList.toggle('hidden', $('waveShape').value !== 'ripple');
   }
-
-  document.getElementById('textureMode').addEventListener('change', updateTextureControlVisibility);
-  updateTextureControlVisibility();
+  document.getElementById('waveShape').addEventListener('change', updateRippleCenterVisibility);
+  function updateBitBreakerVisibility() {
+    const mode = document.getElementById('bitMode').value;
+    document.getElementById('bitPlaneControls').classList.toggle('hidden', mode !== 'planes');
+    document.getElementById('bitByteControls').classList.toggle('hidden', mode !== 'bytes');
+    document.getElementById('bitLogicControls').classList.toggle('hidden', mode !== 'logic');
+    document.getElementById('bitStrideControls').classList.toggle('hidden', mode !== 'stride');
+  }
+  document.getElementById('bitMode').addEventListener('change', updateBitBreakerVisibility);
+  updateBitBreakerVisibility();
 
   // Eyedropper sampling setup
   document.querySelectorAll('.eyedropper-btn').forEach(btn => {
@@ -1886,18 +2089,9 @@
     return (dr * dr + dg * dg + db * db) <= (localConf.tol * localConf.tol * 3);
   }
 
-  // ===== Image decoding (HEIC/HEIF, TIFF, AVIF, WebP, GIF, BMP, SVG, JPG, PNG ...) =====
+  // ===== Browser-native decoding with a client-side HEIC fallback =====
   const MAX_DIM = 3200;
-  const scriptCache = {};
-  function ensureScript(src, test) {
-    if (test()) return Promise.resolve();
-    return scriptCache[src] || (scriptCache[src] = new Promise((res, rej) => {
-      const s = document.createElement('script');
-      s.src = src; s.onload = res;
-      s.onerror = () => { delete scriptCache[src]; rej(new Error('Decoder could not load (internet needed for this format)')); };
-      document.head.appendChild(s);
-    }));
-  }
+  let heicDecoderPromise = null;
   function blobToImage(blob) {
     return new Promise((res, rej) => {
       const url = URL.createObjectURL(blob), img = new Image();
@@ -1905,6 +2099,38 @@
       img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Browser cannot decode this file')); };
       img.src = url;
     });
+  }
+  function loadHeicDecoder() {
+    if (typeof window.heic2any === 'function') return Promise.resolve(window.heic2any);
+    if (!heicDecoderPromise) {
+      heicDecoderPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+        script.integrity = 'sha384-OTofQ0MEeiSgh62havBcemCIK0gqj809wX6UA0uPISNMRnR6NZyCdGzX3SbLrgwL';
+        script.crossOrigin = 'anonymous';
+        script.onload = () => {
+          if (typeof window.heic2any !== 'function') {
+            heicDecoderPromise = null;
+            reject(new Error('The HEIC decoder did not initialize.'));
+            return;
+          }
+          resolve(window.heic2any);
+        };
+        script.onerror = () => {
+          heicDecoderPromise = null;
+          reject(new Error('Could not fetch the HEIC decoder. Connect to the internet or use a browser with native HEIC support.'));
+        };
+        document.head.appendChild(script);
+      });
+    }
+    return heicDecoderPromise;
+  }
+  async function decodeHeic(file) {
+    const heic2any = await loadHeicDecoder();
+    const result = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.95 });
+    const converted = Array.isArray(result) ? result[0] : result;
+    if (!(converted instanceof Blob)) throw new Error('The HEIC decoder returned no image.');
+    return blobToImage(converted);
   }
   function capSize(img) {
     const m = Math.max(img.naturalWidth, img.naturalHeight);
@@ -1921,32 +2147,32 @@
     const isHeic = /hei[cf]/.test(type) || ['heic', 'heif', 'hif'].includes(ext);
     const isTiff = /tiff/.test(type) || ['tif', 'tiff'].includes(ext);
     let img;
-    if (isHeic) {
-      try { img = await blobToImage(file); } // Safari decodes HEIC natively
-      catch (e) {
-        await ensureScript('https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js', () => window.heic2any);
-        let out = await window.heic2any({ blob: file, toType: 'image/jpeg', quality: 0.95 });
-        img = await blobToImage(Array.isArray(out) ? out[0] : out);
-      }
-    } else if (isTiff) {
-      try { img = await blobToImage(file); }
-      catch (e) {
-        await ensureScript('https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js', () => window.UTIF);
-        const buf = await file.arrayBuffer(), ifds = UTIF.decode(buf);
-        UTIF.decodeImage(buf, ifds[0]);
-        const c = document.createElement('canvas'); c.width = ifds[0].width; c.height = ifds[0].height;
-        c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(UTIF.toRGBA8(ifds[0])), c.width, c.height), 0, 0);
-        img = await blobToImage(await new Promise(r => c.toBlob(r, 'image/png')));
-      }
-    } else {
+    try {
       img = await blobToImage(file);
+    } catch (error) {
+      if (isHeic) {
+        try {
+          img = await decodeHeic(file);
+        } catch (conversionError) {
+          const detail = conversionError instanceof Error
+            ? conversionError.message
+            : typeof conversionError === 'string'
+              ? conversionError
+              : 'The file is invalid or unsupported by the local decoder.';
+          throw new Error(`HEIC/HEIF conversion failed; the image was not uploaded: ${detail}`);
+        }
+      } else if (isTiff) {
+        throw new Error('TIFF decoding is unavailable in this browser. Convert the image to PNG or JPEG and try again.');
+      } else {
+        throw error;
+      }
     }
     return capSize(img);
   }
 
   // ===== Source pipeline: orient -> crop -> preview / full =====
   const $ = id => document.getElementById(id);
-  Object.assign(state, { order: ['sort','chroma','random','block','interlace','wave','jpeg','ghost','edge','texture','dream','retro','dither','print','scan','vhs','vignette'],
+  Object.assign(state, { order: ['sort','chroma','random','grain','slice','block','interlace','wave','bokeh','bitbreaker','analog','jpeg','ghost','edge','texture','dream','retro','dither','print','scan','vhs','vignette'],
     transform: { rot: 0, fx: false, fy: false }, srcVer: 0, previewQ: 'full', cropEditing: false, showOrig: false, suspend: false, justPanned: false });
   const PREVIEW = { fast: 900, balanced: 1400, full: 99999 };
   const orientCanvas = document.createElement('canvas');
@@ -2184,6 +2410,7 @@ function applyInversionFX(octx, w, h) {
     status.textContent = 'DECODING ' + file.name.toUpperCase() + '…';
     try {
       state.baseImg = await decodeFile(file);
+      state.baseFile = file;
       state.transform = { rot: 0, fx: false, fy: false };
       buildOriented(); resetCropControls(); applyCrop();
       zoom.z = 1; zoom.x = zoom.y = 0; lastHi = false;
@@ -2236,12 +2463,9 @@ function applyInversionFX(octx, w, h) {
     document.getElementById('sliceAmount').value = 0;
     document.getElementById('scanlineIntensity').value = 0;
     document.getElementById('texturePattern').value = 'mandelbrot';
-    document.getElementById('textureMode').value = 'blend';
     document.getElementById('textureBlendMode').value = 'screen';
     document.getElementById('textureScale').value = 4;
     document.getElementById('textureStrength').value = 0;
-    document.getElementById('textureThreshold').value = 24;
-    document.getElementById('textureStackHeight').value = 3;
     document.getElementById('dreamStyle').value = 'dream';
     document.getElementById('dreamStrength').value = 0;
     document.getElementById('dreamScale').value = 6;
@@ -2258,6 +2482,33 @@ function applyInversionFX(octx, w, h) {
     document.getElementById('vhsColorLoss').value = 55;
     document.getElementById('vhsBands').value = 18;
     document.getElementById('textContent').value = '';
+    document.getElementById('en_grain').checked = false;
+    document.getElementById('en_slice').checked = false;
+    document.getElementById('en_bokeh').checked = false;
+    document.getElementById('en_bitbreaker').checked = false;
+    document.getElementById('en_analog').checked = false;
+    document.getElementById('doubleFxEnabled').checked = false;
+    document.getElementById('grainVignette').checked = false;
+    document.getElementById('ditherIgnoreBlack').checked = false;
+    document.getElementById('ditherBlackTolerance').value = 12;
+    document.getElementById('waveCenterX').value = 50;
+    document.getElementById('waveCenterY').value = 50;
+    document.getElementById('bokehRadius').value = 12;
+    document.getElementById('bokehShape').value = 'circle';
+    document.getElementById('bokehRandomRotation').checked = true;
+    document.getElementById('bokehThreshold').value = 68;
+    document.getElementById('bokehGain').value = 20;
+    document.getElementById('bokehRing').value = 45;
+    document.getElementById('bokehFringe').value = 0;
+    document.getElementById('mix_bokeh').value = 60;
+    document.getElementById('bokehScatter').checked = true;
+    document.getElementById('bokehSpread').value = 30;
+    Object.entries({bitMode:'planes',bitPlane:4,bitSwap:true,bitInvert:false,bitByteOrder:'bgr',bitOperator:'xor',bitThreshold:24,bitStride:3,
+      analogMode:'rutt',analogAmount:50,analogFrequency:6,analogJitter:50})
+      .forEach(([id, value]) => { const el = document.getElementById(id); if (el.type === 'checkbox') el.checked = value; else el.value = value; });
+    document.getElementById('textFxEnabled').checked = false;
+    document.querySelectorAll('#textGlitchStages input').forEach(el => { el.checked = false; });
+    document.querySelectorAll('#doubleFxStages input').forEach(el => { el.checked = false; });
     Object.entries({sortBy:'lum',sortReverse:false,noiseType:'mono',sliceAngle:0,sliceHeight:6,sliceShift:12,sliceChroma:0,scanAngle:0,scanSpacing:2,scanThick:1,
       blockEnabled:false,blockMode:'mixed',blockSize:32,blockDensity:20,blockShift:6,waveEnabled:false,waveShape:'sine',waveAmp:24,waveLen:160,waveAngle:0,waveTurb:25,
       cropAspect:'free',cropL:0,cropT:0,cropR:0,cropB:0}).forEach(([id, v]) => {
@@ -2278,8 +2529,11 @@ function applyInversionFX(octx, w, h) {
     document.querySelectorAll('.tool-color-fields').forEach(f => f.classList.add('hidden'));
 
     cancelEyedropper();
-    updateTextureControlVisibility();
+    updateRippleCenterVisibility();
+    updateBitBreakerVisibility();
     updateLabels();
+    syncPanels();
+    renderStack();
     renderPipeline();
   });
 
@@ -2307,12 +2561,11 @@ function applyInversionFX(octx, w, h) {
     document.getElementById('scatterVal').textContent = document.getElementById('pixelScatter').value + '%';
     document.getElementById('scatterRadiusVal').textContent = document.getElementById('scatterRadius').value + 'px';
     document.getElementById('noiseVal').textContent = document.getElementById('pixelNoise').value;
+    document.getElementById('grainVignetteVal').textContent = document.getElementById('grainVignetteAmount').value + '%';
     document.getElementById('sliceVal').textContent = document.getElementById('sliceAmount').value;
     document.getElementById('scanlineVal').textContent = document.getElementById('scanlineIntensity').value + '%';
     document.getElementById('textureScaleVal').textContent = `${parseInt(document.getElementById('textureScale').value, 10).toFixed(1)}×`;
     document.getElementById('textureStrengthVal').textContent = document.getElementById('textureStrength').value + '%';
-    document.getElementById('textureThresholdVal').textContent = document.getElementById('textureThreshold').value + '%';
-    document.getElementById('textureStackHeightVal').textContent = document.getElementById('textureStackHeight').value + 'px';
     document.getElementById('dreamStrengthVal').textContent = document.getElementById('dreamStrength').value + '%';
     document.getElementById('dreamScaleVal').textContent = document.getElementById('dreamScale').value + 'px';
     document.getElementById('dreamIterationsVal').textContent = document.getElementById('dreamIterations').value;
@@ -2328,6 +2581,12 @@ function applyInversionFX(octx, w, h) {
     document.getElementById('textSizeVal').textContent = document.getElementById('textSize').value + 'px';
     document.getElementById('textXVal').textContent = document.getElementById('textX').value + '%';
     document.getElementById('textYVal').textContent = document.getElementById('textY').value + '%';
+    document.getElementById('waveCenterXVal').textContent = document.getElementById('waveCenterX').value + '%';
+    document.getElementById('waveCenterYVal').textContent = document.getElementById('waveCenterY').value + '%';
+    document.getElementById('ditherBlackToleranceVal').textContent = document.getElementById('ditherBlackTolerance').value;
+    document.getElementById('bokehGainVal').textContent = (document.getElementById('bokehGain').value / 10).toFixed(1) + '×';
+    document.getElementById('bokehRadiusVal').textContent = document.getElementById('bokehRadius').value + 'px';
+    document.getElementById('bokehFringeVal').textContent = document.getElementById('bokehFringe').value + 'px';
     [['vhsWarp','%'],['vigAmount','%'],['vigSize','%'],['vigSoft','%'],['vigRound','%'],['vigX','%'],['vigY','%'],['maskTolerance','%'],['maskSoftness','%'],
      ['printAberr','px'],['printAberrAngle','°'],['printMisreg','px'],['printRot','°'],['printScale','%'],['printGain','%'],['printStreak','%'],['printHalftone','%'],['printDotSize','px']].forEach(([id, s]) => {
       const v = document.getElementById(id + 'Val'); if (v) v.textContent = document.getElementById(id).value + s; });
@@ -2341,16 +2600,20 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
     document.querySelectorAll('input[id^="mix_"]').forEach(el => { const v = document.getElementById(el.id + 'Val'); if (v) v.textContent = el.value + '%'; });
     [['sortAngle','°'],['sortMax',''],['invertTolerance','%'],['interOffset','px'],['interJitter','%'],['interDim','%'],['jpegQuality',''],['jpegCorrupt','%'],['ditherLevels',''],['ditherSize','px'],
      ['edgeStrength','%'],['edgeThreshold','%'],['edgeGlow','px'],['ghostCount',''],['ghostSpacing','px'],['ghostAngle','°'],['ghostFade','%'],
+     ['bokehThreshold','%'],['bokehRing','%'],['bokehSpread','px'],['analogAmount','%'],['analogFrequency',''],['analogJitter','%'],
      ['exportQuality','%'],['animDuration','s'],['animFps',' fps']].forEach(([id, s]) => { const v = document.getElementById(id + 'Val'); if (v) v.textContent = document.getElementById(id).value + s; });
     [['sliceHeight','%'],['sliceShift','%'],['sliceAngle','°'],['sliceChroma','%'],['scanAngle','°'],['scanSpacing','px'],['scanThick','px'],
      ['blockSize','px'],['blockDensity','%'],['blockShift',''],['waveAmp','px'],['waveLen','px'],['waveAngle','°'],['waveTurb','%'],
      ['cropL','%'],['cropT','%'],['cropR','%'],['cropB','%']].forEach(([id, s]) => {
       const v = document.getElementById(id + 'Val'); if (v) v.textContent = document.getElementById(id).value + s;
     });
+    document.getElementById('bitPlaneVal').textContent = document.getElementById('bitPlane').value;
+    document.getElementById('bitThresholdVal').textContent = document.getElementById('bitThreshold').value;
+    document.getElementById('bitStrideVal').textContent = document.getElementById('bitStride').value + 'px';
   }
 
   let renderPending = false;
-  document.querySelectorAll('#sidebar input, #sidebar select').forEach(el => {
+  document.querySelectorAll('#sidebar input, #sidebar select, #sidebar textarea').forEach(el => {
     el.addEventListener('input', () => {
       updateLabels();
       if (!renderPending) {
@@ -2362,7 +2625,7 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
 
   // ===== RENDER ENGINE: ordered stages, per-stage mix, cached for fast preview =====
   let RS = 1;
-  const ANIM_IDS = new Set(['aberrationAmount','redX','redY','greenX','greenY','blueX','blueY','printAberr','printCX','printCY','printMX','printMY','printYX','printYY','printKX','printKY','printMisreg','ghostSpacing','waveAmp','vhsWarp','interOffset','sliceShift']);
+  const ANIM_IDS = new Set(['aberrationAmount','redX','redY','greenX','greenY','blueX','blueY','printAberr','printCX','printCY','printMX','printMY','printYX','printYY','printKX','printKY','printMisreg','ghostSpacing','waveAmp','vhsWarp','interOffset','sliceShift','bokehRadius']);
   const stageCache = [];
   const hash32 = id => [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7);
   function hs(s) { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
@@ -2397,7 +2660,7 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
   function* renderCoreGen(octx, w, h, useCache) {
     RS = w / srcCanvas.width;
     const af = state.animF === undefined ? 1 : state.animF;   // animation loop factor for 'breathing' parameters
-    const src = getSourceData(w, h).data;
+    const src = (state.textFxSource || state.isolatedFxSource || getSourceData(w, h)).data;
     const outData = octx.createImageData(w, h);
     const dst = outData.data;
     dst.set(src);
@@ -2556,13 +2819,10 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
     };
 
     stages.random = (rand) => {
-    // 3. PIXEL SCATTER, GRAIN & NOISE
+    // 3. PIXEL SCATTER
     const scatterPct = parseInt(document.getElementById('pixelScatter').value, 10) / 100;
     const scatterRad = pxv('scatterRadius');
-    const noiseAmt = parseInt(document.getElementById('pixelNoise').value, 10);
-    const noiseColor = document.getElementById('noiseType').value === 'color';
-
-    if (scatterPct > 0 || noiseAmt > 0) {
+    if (scatterPct > 0) {
       const snap = new Uint8ClampedArray(dst);
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
@@ -2575,18 +2835,38 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
             const sIdx = (sy * w + sx) * 4;
             dst[idx] = snap[sIdx]; dst[idx + 1] = snap[sIdx + 1]; dst[idx + 2] = snap[sIdx + 2];
           }
-
-          if (noiseAmt > 0) {
-            const n = (rand() * 2 - 1) * noiseAmt;
-            dst[idx] = Math.min(255, Math.max(0, dst[idx] + n));
-            dst[idx + 1] = Math.min(255, Math.max(0, dst[idx + 1] + (noiseColor ? (rand() * 2 - 1) * noiseAmt : n)));
-            dst[idx + 2] = Math.min(255, Math.max(0, dst[idx + 2] + (noiseColor ? (rand() * 2 - 1) * noiseAmt : n)));
-          }
         }
       }
     }
+    };
 
-    // 4. SLICE TEAR — rotatable bands, variable height/shift, optional per-slice RGB split
+    stages.grain = (rand) => {
+    const noiseAmt = parseInt(document.getElementById('pixelNoise').value, 10);
+    if (noiseAmt <= 0) return;
+    const type = $('noiseType').value, snap = new Uint8ClampedArray(dst);
+    const edgeOnly = $('grainVignette').checked, falloff = Math.max(0.01, $('grainVignetteAmount').value / 100);
+    const rowNoise = new Float32Array(h);
+    if (type === 'pink') for (let y = 0; y < h; y++) rowNoise[y] = (rand() * 2 - 1) * 0.45;
+    const cell = type === 'coarse' ? Math.max(2, Math.round(RS * 3)) : 1;
+    const coarse = type === 'coarse' ? new Float32Array(Math.ceil(w / cell) * Math.ceil(h / cell)) : null;
+    if (coarse) for (let i = 0; i < coarse.length; i++) coarse[i] = rand() * 2 - 1;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      if (!evaluatePixelSelection('random', snap[i], snap[i + 1], snap[i + 2])) continue;
+      const nx = (x - (w - 1) / 2) / Math.max(1, w / 2), ny = (y - (h - 1) / 2) / Math.max(1, h / 2);
+      const radius = Math.min(1, Math.hypot(nx, ny) / Math.SQRT2);
+      const mask = edgeOnly ? Math.max(0, Math.min(1, (radius - (1 - falloff)) / falloff)) : 1;
+      if (!mask) continue;
+      const cellNoise = coarse ? coarse[Math.floor(y / cell) * Math.ceil(w / cell) + Math.floor(x / cell)] : 0;
+      const common = (rand() * 2 - 1) * (type === 'pink' ? 0.72 : type === 'blue' ? 0.65 : 1) + rowNoise[y] + cellNoise;
+      for (let c = 0; c < 3; c++) {
+        const n = type === 'color' ? (rand() * 2 - 1) : type === 'blue' ? (rand() < 0.5 ? -1 : 1) * Math.abs(common) : common;
+        dst[i + c] = Math.max(0, Math.min(255, snap[i + c] + n * noiseAmt * mask));
+      }
+    }
+    };
+
+    stages.slice = (rand) => {
     const slices = $v('sliceAmount');
     if (slices > 0) {
       const snap = new Uint8ClampedArray(dst);
@@ -2643,6 +2923,9 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
                 dst[idx] = Math.round(snap[idx] / step) * step;
                 dst[idx + 1] = Math.round(snap[idx + 1] / step) * step;
                 dst[idx + 2] = Math.round(snap[idx + 2] / step) * step;
+              } else if (m === 'color-drop') {
+                const gray = snap[idx] * 0.299 + snap[idx + 1] * 0.587 + snap[idx + 2] * 0.114;
+                dst[idx] = gray; dst[idx + 1] = gray; dst[idx + 2] = gray;
               } else {
                 const sx = m === 'shift' ? x + ox : (horiz ? Math.max(0, bx - 1) : x);
                 const sy = m === 'shift' ? y + oy : (horiz ? y : Math.max(0, by - 1));
@@ -2664,12 +2947,13 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
       const amp = pxv('waveAmp'), len = pxv('waveLen'), turb = $v('waveTurb') / 100;
       const shape = document.getElementById('waveShape').value;
       const ang = $v('waveAngle') * Math.PI / 180, dx = Math.cos(ang), dy = Math.sin(ang), nx = -dy, ny = dx;
+      const centerX = $('waveCenterX').value / 100 * (w - 1), centerY = $('waveCenterY').value / 100 * (h - 1);
       const phase = (state.seed % 1000) * 0.01, norm = 1 / (1 + 0.8 * turb), TAU = Math.PI * 2;
       const hash = n => { const s = Math.sin(n * 127.1 + state.seed * 0.013) * 43758.5453; return s - Math.floor(s); };
       const wave = p => (Math.sin(p) + turb * 0.5 * Math.sin(p * 2.7 + 1.3) + turb * 0.3 * Math.sin(p * 6.1 + phase)) * norm;
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
-          const rx = x - w / 2, ry = y - h / 2;
+          const rx = x - (shape === 'ripple' ? centerX : w / 2), ry = y - (shape === 'ripple' ? centerY : h / 2);
           let sx, sy;
           if (shape === 'ripple') {
             const r = Math.hypot(rx, ry) || 1, o = wave(r / len * TAU + phase) * amp;
@@ -2687,6 +2971,236 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
       }
     }
 
+    };
+
+    stages.bokeh = rand => {
+      const radius = pxv('bokehRadius');
+      if (radius < 1) return;
+      const threshold = $('bokehThreshold').value * 2.55, gain = $('bokehGain').value / 10;
+      const ring = $('bokehRing').value / 100, fringe = pxv('bokehFringe'), shape = $('bokehShape').value;
+      const factor = Math.min(1, 1400 / Math.max(w, h));
+      const bw = Math.max(1, Math.round(w * factor)), bh = Math.max(1, Math.round(h * factor));
+      const radiusScaled = Math.max(1, radius * bw / w), source = new Uint8ClampedArray(dst);
+      const vertices = [];
+      if (shape === 'heart') {
+        for (let i = 0; i < 96; i++) {
+          const t = i * Math.PI * 2 / 96, sn = Math.sin(t), cs = Math.cos(t);
+          vertices.push({ x: 16 * sn * sn * sn, y: -(13 * cs - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) });
+        }
+      } else if (shape === 'square' || shape === 'triangle' || shape === 'star') {
+        const star = shape === 'star', count = star ? 10 : shape === 'square' ? 4 : 3;
+        for (let i = 0; i < count; i++) {
+          const angle = -Math.PI / 2 + i * Math.PI * 2 / count;
+          const r = star && i % 2 ? 0.46 : 1;
+          vertices.push({ x: Math.cos(angle) * r, y: Math.sin(angle) * r });
+        }
+      }
+      const norm = vertices.length ? Math.max(...vertices.map(p => Math.hypot(p.x, p.y))) : 1;
+      if (norm !== 1) vertices.forEach(p => { p.x /= norm; p.y /= norm; });
+      const shapeRadius = angle => {
+        if (shape === 'circle') return 1;
+        const rx = Math.cos(angle), ry = Math.sin(angle);
+        let nearest = Infinity;
+        for (let i = 0; i < vertices.length; i++) {
+          const a = vertices[i], b = vertices[(i + 1) % vertices.length], ex = b.x - a.x, ey = b.y - a.y;
+          const denominator = rx * ey - ry * ex;
+          if (Math.abs(denominator) < 1e-8) continue;
+          const t = (a.x * ey - a.y * ex) / denominator;
+          const u = (a.x * ry - a.y * rx) / denominator;
+          if (t > 0 && u >= 0 && u <= 1) nearest = Math.min(nearest, t);
+        }
+        return Number.isFinite(nearest) ? nearest : 1;
+      };
+      const makePath = (cx, cy, r, rotation) => {
+        const path = new Path2D();
+        if (shape === 'circle') { path.arc(cx, cy, r, 0, Math.PI * 2); return path; }
+        const cos = Math.cos(rotation), sin = Math.sin(rotation);
+        vertices.forEach((p, i) => {
+          const x = cx + (p.x * cos - p.y * sin) * r, y = cy + (p.x * sin + p.y * cos) * r;
+          if (!i) path.moveTo(x, y); else path.lineTo(x, y);
+        });
+        path.closePath();
+        return path;
+      };
+      const input = document.createElement('canvas'); input.width = w; input.height = h;
+      const ix = input.getContext('2d'); ix.putImageData(new ImageData(source, w, h), 0, 0);
+      const small = document.createElement('canvas'); small.width = bw; small.height = bh;
+      const sx = small.getContext('2d', { willReadFrequently: true }); sx.imageSmoothingEnabled = true;
+      sx.drawImage(input, 0, 0, bw, bh);
+      const pixels = sx.getImageData(0, 0, bw, bh).data, out = sx.createImageData(bw, bh), result = out.data;
+      const kernel = [];
+      for (let i = 0; i < 40; i++) {
+        const angle = i * 2.399963229728653, radial = Math.sqrt((i + 0.5) / 40);
+        const reach = radial * shapeRadius(angle);
+        kernel.push({ x: Math.cos(angle) * radiusScaled * reach, y: Math.sin(angle) * radiusScaled * reach });
+      }
+      const sample = (x, y, c) => {
+        const xx = Math.max(0, Math.min(bw - 1, Math.round(x))), yy = Math.max(0, Math.min(bh - 1, Math.round(y)));
+        return pixels[(yy * bw + xx) * 4 + c];
+      };
+      for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+        const p = (y * bw + x) * 4;
+        let blurR = 0, blurG = 0, blurB = 0;
+        for (const point of kernel) {
+          const dx = point.x, dy = point.y;
+          const r = sample(x + dx + (dx / radiusScaled) * fringe, y + dy, 0);
+          const g = sample(x + dx, y + dy, 1);
+          const b = sample(x + dx - (dx / radiusScaled) * fringe, y + dy, 2);
+          blurR += r; blurG += g; blurB += b;
+        }
+        const baseMix = 0.78;
+        result[p] = pixels[p] * (1 - baseMix) + blurR / kernel.length * baseMix;
+        result[p + 1] = pixels[p + 1] * (1 - baseMix) + blurG / kernel.length * baseMix;
+        result[p + 2] = pixels[p + 2] * (1 - baseMix) + blurB / kernel.length * baseMix;
+        result[p + 3] = pixels[p + 3];
+      }
+      sx.putImageData(out, 0, 0);
+      const glows = [];
+      const maxCandidates = 2400, scanStep = Math.max(1, Math.floor(Math.sqrt((bw * bh) / 700000)));
+      for (let y = 1; y < bh - 1 && glows.length < maxCandidates; y += scanStep) for (let x = 1; x < bw - 1 && glows.length < maxCandidates; x += scanStep) {
+        const p = (y * bw + x) * 4, lum = pixels[p] * 0.299 + pixels[p + 1] * 0.587 + pixels[p + 2] * 0.114;
+        if (lum <= threshold) continue;
+        let peak = true;
+        for (let oy = -1; oy <= 1 && peak; oy++) for (let ox = -1; ox <= 1; ox++) {
+          if (!ox && !oy) continue;
+          const q = ((y + oy) * bw + x + ox) * 4, nearby = pixels[q] * 0.299 + pixels[q + 1] * 0.587 + pixels[q + 2] * 0.114;
+          if (nearby > lum || (nearby === lum && q < p)) { peak = false; break; }
+        }
+        if (peak) glows.push({ x, y, lum, r: pixels[p], g: pixels[p + 1], b: pixels[p + 2] });
+      }
+      sx.save();
+      sx.globalCompositeOperation = 'screen';
+      for (const highlight of glows) {
+        const strength = Math.min(0.9, Math.pow(Math.max(0, (highlight.lum - threshold) / Math.max(1, 255 - threshold)), 2) * gain * 0.22);
+        if (strength < 0.015) continue;
+        const spread = $('bokehScatter').checked ? pxv('bokehSpread') * bw / w : 0;
+        const copies = spread > 0 ? 1 + Math.min(3, Math.ceil(spread / Math.max(1, radiusScaled * 1.5))) : 1;
+        for (let i = 0; i < copies; i++) {
+          const angle = rand() * Math.PI * 2, distance = i === 0 ? 0 : Math.sqrt(rand()) * spread;
+          const cx = highlight.x + Math.cos(angle) * distance, cy = highlight.y + Math.sin(angle) * distance;
+          const opacity = i === 0 ? 1 : 0.58 / Math.sqrt(copies - 1);
+          const rotation = $('bokehRandomRotation').checked ? rand() * Math.PI * 2 : 0;
+          const r = radiusScaled * (0.72 + strength * 0.65), path = makePath(cx, cy, r, rotation);
+          const gradient = sx.createRadialGradient(cx, cy, 0, cx, cy, r);
+          gradient.addColorStop(0, `rgba(${highlight.r},${highlight.g},${highlight.b},${strength * 0.42 * opacity})`);
+          gradient.addColorStop(0.72, `rgba(${highlight.r},${highlight.g},${highlight.b},${strength * 0.28 * opacity})`);
+          gradient.addColorStop(0.91, `rgba(${highlight.r},${highlight.g},${highlight.b},${strength * (0.32 + ring * 0.25) * opacity})`);
+          gradient.addColorStop(1, 'rgba(255,255,255,0)');
+          sx.fillStyle = gradient;
+          sx.fill(path);
+          if (ring > 0) {
+            sx.lineWidth = Math.max(0.7, radiusScaled * 0.035);
+            sx.strokeStyle = `rgba(255,255,255,${strength * ring * 0.75 * opacity})`;
+            sx.stroke(path);
+          }
+          if (fringe > 0) {
+            const shift = fringe * bw / w;
+            sx.lineWidth = Math.max(0.7, radiusScaled * 0.025);
+            sx.strokeStyle = `rgba(255,40,70,${strength * 0.22 * opacity})`;
+            sx.stroke(makePath(cx - shift, cy, r, rotation));
+            sx.strokeStyle = `rgba(40,220,255,${strength * 0.22 * opacity})`;
+            sx.stroke(makePath(cx + shift, cy, r, rotation));
+          }
+        }
+      }
+      sx.restore();
+      const expanded = document.createElement('canvas'); expanded.width = w; expanded.height = h;
+      const ex = expanded.getContext('2d', { willReadFrequently: true }); ex.imageSmoothingEnabled = true; ex.drawImage(small, 0, 0, w, h);
+      dst.set(ex.getImageData(0, 0, w, h).data);
+      for (let p = 0; p < source.length; p += 4) {
+        if (evaluatePixelSelection('bokeh', source[p], source[p + 1], source[p + 2])) continue;
+        dst[p] = source[p]; dst[p + 1] = source[p + 1]; dst[p + 2] = source[p + 2]; dst[p + 3] = source[p + 3];
+      }
+    };
+
+    stages.bitbreaker = () => {
+      const snap = new Uint8ClampedArray(dst), mode = $('bitMode').value, amount = $('bitThreshold').value | 0;
+      const plane = $('bitPlane').value | 0, bit = 1 << plane, invert = $('bitInvert').checked, swap = $('bitSwap').checked;
+      if (mode === 'stride') {
+        const count = w * h, stride = w + (parseInt($('bitStride').value, 10) * Math.max(1, RS) | 0);
+        if (!count || stride === w) return;
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          const p = (y * w + x) * 4;
+          if (!evaluatePixelSelection('bitbreaker', snap[p], snap[p + 1], snap[p + 2])) continue;
+          const sourceIndex = ((y * stride + x) % count + count) % count * 4;
+          dst[p] = snap[sourceIndex]; dst[p + 1] = snap[sourceIndex + 1]; dst[p + 2] = snap[sourceIndex + 2];
+        }
+        return;
+      }
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const p = (y * w + x) * 4;
+        if (!evaluatePixelSelection('bitbreaker', snap[p], snap[p + 1], snap[p + 2])) continue;
+        if (mode === 'planes') {
+          for (let c = 0; c < 3; c++) {
+            let value = snap[p + c];
+            if (swap && plane < 7 && ((value >> 7) & 1) !== ((value >> plane) & 1)) value ^= (128 | bit);
+            if (invert) value ^= bit;
+            dst[p + c] = value;
+          }
+        } else if (mode === 'bytes') {
+          const r = snap[p], g = snap[p + 1], b = snap[p + 2];
+          if ($('bitByteOrder').value === 'bgr') { dst[p] = b; dst[p + 1] = g; dst[p + 2] = r; }
+          else if ($('bitByteOrder').value === 'rotate') { dst[p] = g; dst[p + 1] = b; dst[p + 2] = r; }
+          else {
+            dst[p] = Math.round((r >> 3) * 255 / 31);
+            dst[p + 1] = Math.round((g >> 2) * 255 / 63);
+            dst[p + 2] = Math.round((b >> 3) * 255 / 31);
+          }
+        } else {
+          const mask = ((x ^ y) * amount) & 255, operator = $('bitOperator').value;
+          for (let c = 0; c < 3; c++) {
+            const value = snap[p + c];
+            dst[p + c] = operator === 'and' ? value & mask : operator === 'or' ? value | mask : value ^ mask;
+          }
+        }
+      }
+    };
+
+    stages.analog = rand => {
+      const amount = $('analogAmount').value / 100, mode = $('analogMode').value;
+      if (amount <= 0) return;
+      const snap = new Uint8ClampedArray(dst), frequency = Math.max(1, $('analogFrequency').value | 0);
+      if (mode === 'rutt') {
+        const displacement = Math.max(1, Math.round(54 * RS * amount));
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          const p = (y * w + x) * 4, luminance = (snap[p] * 0.299 + snap[p + 1] * 0.587 + snap[p + 2] * 0.114) / 255;
+          if (!evaluatePixelSelection('analog', snap[p], snap[p + 1], snap[p + 2])) continue;
+          const targetY = Math.max(0, Math.min(h - 1, Math.round(y + (luminance - 0.5) * 2 * displacement)));
+          const q = (targetY * w + x) * 4;
+          dst[q] = snap[p]; dst[q + 1] = snap[p + 1]; dst[q + 2] = snap[p + 2]; dst[q + 3] = snap[p + 3];
+        }
+      } else if (mode === 'sync') {
+        const maxShift = Math.round(w * amount * ($('analogJitter').value / 100) * 0.14);
+        for (let y = 0; y < h; y++) {
+          let offset = maxShift ? Math.round((rand() * 2 - 1) * maxShift) : 0;
+          if (rand() < amount * 0.04) offset += Math.round((rand() * 2 - 1) * w * 0.18);
+          for (let x = 0; x < w; x++) {
+            const p = (y * w + x) * 4;
+            if (!evaluatePixelSelection('analog', snap[p], snap[p + 1], snap[p + 2])) continue;
+            const sx = ((x - offset) % w + w) % w, q = (y * w + sx) * 4;
+            dst[p] = snap[q]; dst[p + 1] = snap[q + 1]; dst[p + 2] = snap[q + 2];
+          }
+          if (rand() < amount * 0.12) for (let x = 0; x < Math.min(w, 2 + Math.floor(rand() * 6)); x++) {
+            const p = (y * w + x) * 4; dst[p] = 255; dst[p + 1] = 255; dst[p + 2] = 255;
+          }
+        }
+      } else {
+        const strength = amount * 0.42, period = Math.max(3, frequency);
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          const p = (y * w + x) * 4;
+          if (!evaluatePixelSelection('analog', snap[p], snap[p + 1], snap[p + 2])) continue;
+          const stripe = x % period, main = stripe % 3, lum = (snap[p] * 0.299 + snap[p + 1] * 0.587 + snap[p + 2] * 0.114);
+          const bloom = lum > 185 ? Math.max(0, lum - 185) * strength * 0.24 : 0;
+          for (let c = 0; c < 3; c++) {
+            const phosphor = c === main ? 1 : 1 - strength;
+            dst[p + c] = snap[p + c] * phosphor + bloom;
+          }
+        }
+      }
+      for (let p = 0; p < snap.length; p += 4) {
+        if (evaluatePixelSelection('analog', snap[p], snap[p + 1], snap[p + 2])) continue;
+        dst[p] = snap[p]; dst[p + 1] = snap[p + 1]; dst[p + 2] = snap[p + 2]; dst[p + 3] = snap[p + 3];
+      }
     };
 
     stages.scan = (rand) => {
@@ -2710,64 +3224,27 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
 
     };
 
-    stages.texture = (rand) => {
-    // 6. PROCEDURAL FRACTAL TEXTURE DISTORTION
-    const textureStrength = parseInt(document.getElementById('textureStrength').value, 10) / 100;
-    const textureMode = document.getElementById('textureMode').value;
-    if (textureStrength > 0) {
+    stages.texture = () => {
+      // 6. PROCEDURAL TEXTURE BLEND
+      const textureStrength = Number($('textureStrength').value) / 100;
+      if (textureStrength <= 0) return;
+
       const field = getTextureField(w, h);
       const xMap = new Uint16Array(w);
       const yMap = new Uint16Array(h);
       for (let x = 0; x < w; x++) xMap[x] = Math.min(field.width - 1, Math.floor(x * field.width / w));
       for (let y = 0; y < h; y++) yMap[y] = Math.min(field.height - 1, Math.floor(y * field.height / h));
-      const threshold = parseInt(document.getElementById('textureThreshold').value, 10) / 100;
-
-      if (textureMode === 'blend') {
-        const blendMode = document.getElementById('textureBlendMode').value;
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            const idx = (y * w + x) * 4;
-            const texture = field.values[yMap[y] * field.width + xMap[x]] * 255;
-            for (let channel = 0; channel < 3; channel++) {
-              const mixed = blendTextureChannel(dst[idx + channel], texture, blendMode);
-              dst[idx + channel] += (mixed - dst[idx + channel]) * textureStrength;
-            }
-          }
-        }
-      } else if (textureMode === 'randomize') {
-        const snap = new Uint8ClampedArray(dst);
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            const idx = (y * w + x) * 4;
-            const texture = field.values[yMap[y] * field.width + xMap[x]];
-            if (texture < 1 - threshold || !evaluatePixelSelection('random', snap[idx], snap[idx + 1], snap[idx + 2])) continue;
-            const amount = textureStrength * texture;
-            for (let channel = 0; channel < 3; channel++) {
-              dst[idx + channel] = snap[idx + channel] +
-                (rand() * 255 - snap[idx + channel]) * amount;
-            }
-          }
-        }
-      } else {
-        const snap = new Uint8ClampedArray(dst);
-        const stackHeight = pxv('textureStackHeight');
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            const idx = (y * w + x) * 4;
-            const texture = field.values[yMap[y] * field.width + xMap[x]];
-            if (Math.abs(texture - 0.5) > threshold ||
-                !evaluatePixelSelection('random', snap[idx], snap[idx + 1], snap[idx + 2])) continue;
-            for (let offset = 1; offset <= stackHeight && y - offset >= 0; offset++) {
-              const targetIdx = ((y - offset) * w + x) * 4;
-              for (let channel = 0; channel < 4; channel++) {
-                dst[targetIdx + channel] = snap[idx + channel];
-              }
-            }
+      const blendMode = $('textureBlendMode').value;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const idx = (y * w + x) * 4;
+          const texture = field.values[yMap[y] * field.width + xMap[x]] * 255;
+          for (let channel = 0; channel < 3; channel++) {
+            const mixed = blendTextureChannel(dst[idx + channel], texture, blendMode);
+            dst[idx + channel] += (mixed - dst[idx + channel]) * textureStrength;
           }
         }
       }
-    }
-
     };
 
     stages.dream = (rand) => {
@@ -3053,28 +3530,47 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
 
     stages.dither = () => {
       const mode = $('ditherMode').value, L = $v('ditherLevels'), B = pxv('ditherSize'), mono = $('ditherMono').checked, ink = hexToRgb($('ditherInk').value);
+      const ignoreBlack = $('ditherIgnoreBlack').checked, blackTolerance = +$('ditherBlackTolerance').value;
+      const source = new Uint8ClampedArray(dst);
       const cw = Math.ceil(w / B), ch = Math.ceil(h / B), nc = mono ? 1 : 3, step = 255 / (L - 1);
+      const blackCell = new Uint8Array(cw * ch);
       const cell = new Float32Array(cw * ch * nc);
       for (let cy = 0; cy < ch; cy++) for (let cx = 0; cx < cw; cx++) {
         const p = (Math.min(h - 1, cy * B + (B >> 1)) * w + Math.min(w - 1, cx * B + (B >> 1))) * 4, o = (cy * cw + cx) * nc;
-        if (mono) cell[o] = 0.299 * dst[p] + 0.587 * dst[p + 1] + 0.114 * dst[p + 2]; else { cell[o] = dst[p]; cell[o + 1] = dst[p + 1]; cell[o + 2] = dst[p + 2]; }
+        const lum = 0.299 * source[p] + 0.587 * source[p + 1] + 0.114 * source[p + 2];
+        if (ignoreBlack && lum <= blackTolerance * 2.55) { blackCell[cy * cw + cx] = 1; continue; }
+        if (mono) cell[o] = 0.299 * source[p] + 0.587 * source[p + 1] + 0.114 * source[p + 2]; else { cell[o] = source[p]; cell[o + 1] = source[p + 1]; cell[o + 2] = source[p + 2]; }
       }
       const q = v => Math.max(0, Math.min(255, Math.round(v / step) * step));
       if (mode === 'fs') {
         for (let cy = 0; cy < ch; cy++) for (let cx = 0; cx < cw; cx++) for (let c = 0; c < nc; c++) {
+          if (blackCell[cy * cw + cx]) continue;
           const idx = (cy * cw + cx) * nc + c, old = cell[idx], nv = q(old), err = old - nv, row = cw * nc;
           cell[idx] = nv;
           if (cx + 1 < cw) cell[idx + nc] += err * 7 / 16;
           if (cy + 1 < ch) { if (cx > 0) cell[idx + row - nc] += err * 3 / 16; cell[idx + row] += err * 5 / 16; if (cx + 1 < cw) cell[idx + row + nc] += err / 16; }
         }
-      } else if (mode !== 'halftone') {
-        const n = mode === 'bayer4' ? 4 : 8, M = bayer(n);
+      } else if (mode === 'atkinson') {
         for (let cy = 0; cy < ch; cy++) for (let cx = 0; cx < cw; cx++) for (let c = 0; c < nc; c++) {
+          if (blackCell[cy * cw + cx]) continue;
+          const idx = (cy * cw + cx) * nc + c, old = cell[idx], nv = q(old), err = (old - nv) / 8;
+          cell[idx] = nv;
+          [[1, 0], [2, 0], [-1, 1], [0, 1], [1, 1], [0, 2]].forEach(([dx, dy]) => {
+            const x = cx + dx, y = cy + dy;
+            if (x >= 0 && x < cw && y < ch && !blackCell[y * cw + x]) cell[(y * cw + x) * nc + c] += err;
+          });
+        }
+      } else if (mode !== 'halftone') {
+        const n = mode === 'bayer4' ? 4 : mode === 'bayer16' ? 16 : 8, M = bayer(n);
+        for (let cy = 0; cy < ch; cy++) for (let cx = 0; cx < cw; cx++) for (let c = 0; c < nc; c++) {
+          if (blackCell[cy * cw + cx]) continue;
           const idx = (cy * cw + cx) * nc + c; cell[idx] = q(cell[idx] + ((M[cy % n][cx % n] + 0.5) / (n * n) - 0.5) * step);
         }
       }
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
         const i = (y * w + x) * 4, gx = Math.min(cw - 1, (x / B) | 0), gy = Math.min(ch - 1, (y / B) | 0), ci = (gy * cw + gx) * nc;
+        const originalLum = 0.299 * source[i] + 0.587 * source[i + 1] + 0.114 * source[i + 2];
+        if (ignoreBlack && originalLum <= blackTolerance * 2.55) continue;
         let k = 1;
         if (mode === 'halftone') {
           const lv = mono ? cell[ci] : 0.299 * cell[ci] + 0.587 * cell[ci + 1] + 0.114 * cell[ci + 2];
@@ -3215,6 +3711,7 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
     ensure();
 
     octx.putImageData(outData, 0, 0);
+    if (state.textFxSource || state.isolatedFxSource) return;
 
     // 8. DOUBLE EXPOSURE
     if (state.secondImg && document.getElementById('en_double').checked) {
@@ -3225,14 +3722,23 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
       const offsetX = (w - drawW) / 2;
       const offsetY = (h - drawH) / 2;
 
+      let secondaryLayer = document.createElement('canvas');
+      secondaryLayer.width = w; secondaryLayer.height = h;
+      const secondaryCtx = secondaryLayer.getContext('2d', { willReadFrequently: true });
+      secondaryCtx.drawImage(sImg, offsetX, offsetY, drawW, drawH);
+      if ($('doubleFxEnabled').checked) {
+        const selected = state.order.filter(id => $('doubleFx_' + id)?.checked);
+        if (selected.length) renderIsolatedEffects(secondaryCtx, secondaryCtx.getImageData(0, 0, w, h), selected);
+      }
+
       octx.save();
       octx.globalCompositeOperation = document.getElementById('doubleBlendMode').value;
       octx.globalAlpha = parseInt(document.getElementById('doubleOpacity').value, 10) / 100;
-      octx.drawImage(sImg, offsetX, offsetY, drawW, drawH);
+      octx.drawImage(secondaryLayer, 0, 0);
       octx.restore();
     }
 
-    // 9. TEXT GLITCH LAYER
+    // 9. TEXT OVERLAY
     const text = document.getElementById('textContent').value;
     if (text.trim().length > 0 && document.getElementById('en_text').checked) {
       const font = document.getElementById('textFont').value;
@@ -3240,22 +3746,30 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
       const color = document.getElementById('textColor').value;
       const tx = (parseInt(document.getElementById('textX').value, 10) / 100) * w;
       const ty = (parseInt(document.getElementById('textY').value, 10) / 100) * h;
-      const glitchText = document.getElementById('textGlitch').checked;
+      const align = $('textAlign').value, lines = text.split(/\r?\n/), lineHeight = size * 1.2;
+      const textLayer = document.createElement('canvas'); textLayer.width = w; textLayer.height = h;
+      const textCtx = textLayer.getContext('2d', { willReadFrequently: true });
+      textCtx.font = `bold ${size}px ${font}`;
+      textCtx.textAlign = align;
+      textCtx.textBaseline = 'middle';
+      textCtx.fillStyle = color;
+      lines.forEach((line, i) => textCtx.fillText(line, tx, ty + (i - (lines.length - 1) / 2) * lineHeight));
 
-      octx.save();
-      octx.font = `bold ${size}px ${font}`;
-      octx.textAlign = 'center';
-      octx.textBaseline = 'middle';
-
-      if (glitchText) {
-        const shift = Math.max(3, Math.round(size * 0.06));
-        octx.fillStyle = 'rgba(255, 0, 85, 0.85)'; octx.fillText(text, tx - shift, ty);
-        octx.fillStyle = 'rgba(0, 240, 255, 0.85)'; octx.fillText(text, tx + shift, ty);
+      if ($('textFxEnabled').checked) {
+        const selected = state.order.filter(id => $('textFx_' + id)?.checked);
+        if (selected.length) {
+          const savedOrder = state.order, toggles = [...document.querySelectorAll('.stage-toggle')].map(el => [el, el.checked]);
+          try {
+            state.order = selected;
+            renderIsolatedEffects(textCtx, textCtx.getImageData(0, 0, w, h), selected);
+          } finally {
+            state.order = savedOrder;
+            state.textFxSource = null;
+            toggles.forEach(([el, checked]) => { el.checked = checked; });
+          }
+        }
       }
-
-      octx.fillStyle = color;
-      octx.fillText(text, tx, ty);
-      octx.restore();
+      octx.drawImage(textLayer, 0, 0);
     }
     // 9.5 INVERSION FX
     applyInversionFX(octx, w, h);
@@ -3275,6 +3789,21 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
     }
   }
 
+  function renderIsolatedEffects(targetContext, imageData, selected) {
+    const savedOrder = state.order, oldSource = state.isolatedFxSource;
+    const toggles = [...document.querySelectorAll('.stage-toggle')].map(el => [el, el.checked]);
+    try {
+      state.order = selected;
+      state.isolatedFxSource = imageData;
+      toggles.forEach(([el]) => { el.checked = selected.includes(el.closest('details').dataset.stage); });
+      renderCore(targetContext, imageData.width, imageData.height, false);
+    } finally {
+      state.order = savedOrder;
+      state.isolatedFxSource = oldSource;
+      toggles.forEach(([el, checked]) => { el.checked = checked; });
+    }
+  }
+
   function renderCore(octx, w, h, useCache) { const g = renderCoreGen(octx, w, h, useCache); while (!g.next().done); }
   async function renderCoreAsync(octx, w, h, useCache, onProg) {
     const g = renderCoreGen(octx, w, h, useCache); let r;
@@ -3284,13 +3813,8 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
   function exportDims() {
     if (state.cropEditing) applyCrop();
     const sc = parseFloat($('exportScale').value), sw = srcCanvas.width, sh = srcCanvas.height;
-    const k = Math.min(sc, 6000 / Math.max(sw, sh));
+    const k = Math.min(sc, 8000 / Math.max(sw, sh));
     return [Math.round(sw * k), Math.round(sh * k)];
-  }
-  function renderExportCanvas() {
-    const [tw, th] = exportDims(), c = document.createElement('canvas'); c.width = tw; c.height = th;
-    renderCore(c.getContext('2d'), tw, th, false);
-    return c;
   }
   async function renderExportCanvasAsync(onProg) {
     const [tw, th] = exportDims(), c = document.createElement('canvas'); c.width = tw; c.height = th;
@@ -3307,20 +3831,7 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
     const url = URL.createObjectURL(blob), a = document.createElement('a');
     a.download = name; a.href = url; a.click(); setTimeout(() => URL.revokeObjectURL(url), 8000);
   }
-  async function exportImage(format) {
-    if (!state.baseImg || state.exporting) return;
-    beginBusy('RENDERING EXPORT');
-    try {
-      const c = await renderExportCanvasAsync(f => setBusyProgress(f));
-      await new Promise(res => c.toBlob(blob => { saveBlob(blob, `GlitchRip_${Date.now()}.${format}`); res(); },
-        format === 'jpg' ? 'image/jpeg' : 'image/png', parseInt($('exportQuality').value, 10) / 100));
-    } finally { endBusy(); }
-  }
-
-  async function exportPDF() {
-    if (!state.baseImg || state.exporting) return;
-    beginBusy('RENDERING PDF');
-    let ec; try { ec = await renderExportCanvasAsync(f => setBusyProgress(f)); } finally { endBusy(); }
+  function createPdfBlob(ec) {
     const w = ec.width;
     const h = ec.height;
     const jpegDataUrl = ec.toDataURL('image/jpeg', parseInt($('exportQuality').value, 10) / 100);
@@ -3349,20 +3860,50 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
     for (let i = 1; i < offsets.length; i++) pushStr(String(offsets[i]).padStart(10, '0') + " 00000 n \n");
     pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
 
-    const blob = new Blob(parts, { type: 'application/pdf' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.download = `GlitchRip_${Date.now()}.pdf`;
-    link.href = url;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    return new Blob(parts, { type: 'application/pdf' });
   }
 
-  // ===== v3: toggles, history, presets, randomize, stack, seed, compare, animation =====
+  // ===== UI state, history, presets, seed, comparison, and animation =====
   const STAGES = state.order.slice();
-  const SAVE_SEL = '#sidebar input:not([type=file]):not([data-nosave]), #sidebar select:not([data-nosave])';
+  const SAVE_SEL = '#sidebar input:not([type=file]):not([data-nosave]), #sidebar select:not([data-nosave]), #sidebar textarea:not([data-nosave])';
   const stageEl = id => document.querySelector('details[data-stage="' + id + '"]');
   const stageTitle = id => stageEl(id).querySelector('summary > span').textContent;
+  function syncTextFxOrder() {
+    [['textGlitchStages', 'textFx_'], ['doubleFxStages', 'doubleFx_']].forEach(([listId, prefix]) => {
+      const list = $(listId);
+      state.order.forEach(id => {
+        let row = list.querySelector('#' + prefix + id)?.closest('label');
+        if (!row) {
+          row = document.createElement('label');
+          row.className = 'checkbox-row';
+          const title = document.createElement('span');
+          title.textContent = stageTitle(id);
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.id = prefix + id;
+          checkbox.addEventListener('input', () => renderPipeline());
+          row.append(title, checkbox);
+        }
+        list.appendChild(row);
+      });
+    });
+  }
+  syncTextFxOrder();
+  function normalizeStageOrder(order) {
+    const result = Array.isArray(order) ? order.filter((id, i) => STAGES.includes(id) && order.indexOf(id) === i) : [];
+    const insertAfter = (item, after) => {
+      if (result.includes(item)) return;
+      const i = result.indexOf(after);
+      if (i < 0) result.push(item); else result.splice(i + 1, 0, item);
+    };
+    insertAfter('grain', 'random');
+    insertAfter('slice', 'grain');
+    insertAfter('bokeh', 'wave');
+    insertAfter('bitbreaker', 'bokeh');
+    insertAfter('analog', 'bitbreaker');
+    STAGES.forEach(id => { if (!result.includes(id)) result.push(id); });
+    return result;
+  }
 
   function syncPanels() { document.querySelectorAll('.stage-toggle').forEach(cb => cb.closest('details').classList.toggle('off', !cb.checked)); }
   function syncDomOrder() { const anchor = stageEl('double'); state.order.forEach(id => anchor.parentNode.insertBefore(stageEl(id), anchor)); }
@@ -3374,6 +3915,7 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
         `<button class="mv" data-d="-1" ${i === 0 ? 'disabled' : ''}>▲</button><button class="mv" data-d="1" ${i === state.order.length - 1 ? 'disabled' : ''}>▼</button>`;
       list.appendChild(r);
     });
+    syncTextFxOrder();
   }
   $('stackList').addEventListener('click', (e) => {
     const row = e.target.closest('.srow'); if (!row) return;
@@ -3399,8 +3941,12 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
   function applySettings(s) {
     if (state.exporting) return;
     state.suspend = true;
-    Object.entries(s.v).forEach(([id, val]) => { const el = $(id); if (!el) return; if (el.type === 'checkbox') el.checked = !!val; else el.value = val; });
-    if (s.order && s.order.length === STAGES.length) state.order = s.order.slice();
+    const values = { ...s.v };
+    if (!('bokehShape' in values) && 'bokehBlades' in values) {
+      values.bokehShape = ({ 0: 'circle', 6: 'triangle', 7: 'star', 8: 'square' })[values.bokehBlades] || 'circle';
+    }
+    Object.entries(values).forEach(([id, val]) => { const el = $(id); if (!el) return; if (el.type === 'checkbox') el.checked = !!val; else el.value = val; });
+    if (s.order) state.order = normalizeStageOrder(s.order);
     if (s.seed != null) { state.seed = s.seed; $('seedInput').value = s.seed; }
     ['sort', 'chroma', 'random'].forEach(tool => {
       const m = (s.scope && s.scope[tool]) || 'global'; state.tools[tool].mode = m;
@@ -3411,7 +3957,7 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
     state.masterOverride = $('masterOverrideSelect').value; state.masterRGB = hexToRgb($('masterColor').value);
     $('masterColorControls').classList.toggle('hidden', state.masterOverride !== 'force-color');
     if (s.tr && state.baseImg && JSON.stringify(s.tr) !== JSON.stringify(state.transform)) { state.transform = Object.assign({}, s.tr); buildOriented(); }
-    updateTextureControlVisibility(); updateLabels(); syncPanels(); syncDomOrder(); renderStack();
+    updateRippleCenterVisibility(); updateBitBreakerVisibility(); updateLabels(); syncPanels(); syncDomOrder(); renderStack();
     state.suspend = false;
     if (state.baseImg) { if (!state.cropEditing) applyCrop(); fitCanvas(); }
     renderPipeline();
@@ -3497,7 +4043,7 @@ const BUILTIN = {
 
   //  ---
   'Recursive Scanner': {
-    en_texture: true, texturePattern: 'burning-ship', textureMode: 'stack', textureBlendMode: 'soft-light', textureScale: 7, textureStrength: 1, textureThreshold: 21, textureStackHeight: 6,
+    en_texture: true, texturePattern: 'burning-ship', textureBlendMode: 'soft-light', textureScale: 7, textureStrength: 1,
     sortEnabled: true, sortDirection: 'vertical', sortThreshold: 223, sortLength: 17, sortAngle: 33, sortMax: 195, sortBy: 'sat', sortReverse: false,
     en_dream: true, dreamStyle: 'feedback', dreamStrength: 32, dreamScale: 22, dreamIterations: 4, dreamZoom: 55,
     en_interlace: true, interOffset: 49, interJitter: 4, interDim: 69,
@@ -3526,7 +4072,7 @@ const BUILTIN = {
   },
   'Analog Pixelator': {
     en_ghost: true, ghostCount: 2, ghostSpacing: 19, ghostAngle: 89, ghostFade: 30, ghostMode: 'screen',
-    en_texture: true, texturePattern: 'mandelbrot', textureMode: 'blend', textureBlendMode: 'overlay', textureScale: 10, textureStrength: 1, textureThreshold: 7, textureStackHeight: 1,
+    en_texture: true, texturePattern: 'mandelbrot', textureBlendMode: 'overlay', textureScale: 10, textureStrength: 1,
     en_dither: true, ditherMode: 'fs', ditherLevels: 5, ditherSize: 16, ditherMono: false, ditherInk: '#2dff88',
     en_edge: true, edgeStrength: 29, edgeThreshold: 41, edgeGlow: 6, edgeColor: '#2dff88', edgeOnly: false,
     en_interlace: true, interOffset: 5, interJitter: 50, interDim: 74
@@ -3537,7 +4083,7 @@ const BUILTIN = {
     retroEnabled: true, retroPalette: 'amiga', retroPixelSize: 2, retroColorCount: 4, retroStrength: 55,
     en_dither: true, ditherMode: 'halftone', ditherLevels: 2, ditherSize: 23, ditherMono: false, ditherInk: '#2dff88',
     en_scan: true, scanlineIntensity: 53, scanAngle: -43, scanSpacing: 15, scanThick: 2,
-    en_texture: true, texturePattern: 'julia', textureMode: 'stack', textureBlendMode: 'multiply', textureScale: 1, textureStrength: 68, textureThreshold: 43, textureStackHeight: 2
+    en_texture: true, texturePattern: 'julia', textureBlendMode: 'multiply', textureScale: 1, textureStrength: 68
   },
   'Bad Printer': {
     en_edge: true, edgeStrength: 11, edgeThreshold: 3, edgeGlow: 3, edgeColor: '#2dff88', edgeOnly: false,
@@ -3580,8 +4126,20 @@ const BUILTIN = {
   function loadPreset(val) {
     const [kind, name] = [val.slice(0, 1), val.slice(2)];
     let s;
-    if (kind === 'b') s = { v: Object.assign({}, stripCrop(DEFAULTS.v), BUILTIN[name]), order: DEFAULTS.order, scope: DEFAULTS.scope, seed: state.seed };
-    else { const p = loadUser()[name]; if (!p) return; s = { v: Object.assign({}, stripCrop(DEFAULTS.v), stripCrop(p.v)), order: p.order, scope: p.scope, seed: p.seed }; }
+    if (kind === 'b') {
+      const source = BUILTIN[name];
+      const v = Object.assign({}, stripCrop(DEFAULTS.v), source);
+      if (source.en_random && !('en_grain' in source)) v.en_grain = true;
+      if (source.en_random && !('en_slice' in source)) v.en_slice = true;
+      s = { v, order: DEFAULTS.order, scope: DEFAULTS.scope, seed: state.seed };
+    } else {
+      const p = loadUser()[name]; if (!p) return;
+      const source = p.v || p.settings || p.values || p;
+      const v = Object.assign({}, stripCrop(DEFAULTS.v), stripCrop(source));
+      if (source.en_random && !('en_grain' in source)) v.en_grain = true;
+      if (source.en_random && !('en_slice' in source)) v.en_slice = true;
+      s = { v, order: p.order, scope: p.scope, seed: p.seed };
+    }
     applySettings(s); pushHistory();
   }
   $('presetLoadBtn').addEventListener('click', () => { if ($('presetSelect').value) loadPreset($('presetSelect').value); });
@@ -3628,7 +4186,7 @@ const BUILTIN = {
 
     if (rnd() < 0.5) for (let i = state.order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [state.order[i], state.order[j]] = [state.order[j], state.order[i]]; }
     state.seed = Math.floor(rnd() * 100000); $('seedInput').value = state.seed;
-    updateTextureControlVisibility(); updateLabels(); syncPanels(); syncDomOrder(); renderStack();
+    updateLabels(); syncPanels(); syncDomOrder(); renderStack();
     state.suspend = false; renderPipeline(); pushHistory();
   });
 
@@ -3642,25 +4200,22 @@ const BUILTIN = {
     mp4: { mimes: MP4_MIMES, ext: 'mp4', type: 'video/mp4' },
     mov: { mimes: MP4_MIMES, ext: 'mov', type: 'video/quicktime' }
   };
-  $('webmBtn').addEventListener('click', async () => {
-    if (!state.baseImg || state.exporting) return;
+  async function renderVideoBlob(onProgress) {
     const fmt = ANIM_FORMATS[$('animFormat').value];
     const mime = window.MediaRecorder && fmt.mimes.find(m => MediaRecorder.isTypeSupported(m));
-    if (!mime) { alert(fmt.ext === 'webm' ? 'This browser cannot record video from a canvas.' : 'This browser cannot record H.264 MP4/MOV. Use WebM, or try Chrome 126+, Edge or Safari.'); return; }
-    if (state.cropEditing) applyCrop();
-    const fps = parseInt($('animFps').value, 10), frames = Math.min(144, Math.round(parseInt($('animDuration').value, 10) * fps));
+    if (!mime) throw new Error(fmt.ext === 'webm' ? 'This browser cannot record video from a canvas.' : 'This browser cannot record H.264 MP4/MOV. Use WebM, or try Chrome 126+, Edge or Safari.');
+    const fps = parseInt($('animFps').value, 10), frames = Math.min(288, Math.round(parseInt($('animDuration').value, 10) * fps));
     const k = Math.min(1, 1080 / Math.max(srcCanvas.width, srcCanvas.height));
     const tw = Math.max(2, Math.round(srcCanvas.width * k / 2) * 2), th = Math.max(2, Math.round(srcCanvas.height * k / 2) * 2);
     const ac = document.createElement('canvas'); ac.width = tw; ac.height = th; const acx = ac.getContext('2d');
     const baseSeed = state.seed, motion = $('animMotion').checked, lo = parseInt($('animStart').value, 10) / 100;
     const every = { frame: 1, four: 4, hold: 0 }[$('animSeedMode').value], bitmaps = [];
-    beginBusy('RENDERING FRAMES');
     try {
       for (let f = 0; f < frames; f++) {
-        const phase = 0.5 - 0.5 * Math.cos(2 * Math.PI * f / frames);          // 0 at loop start -> 1 mid-loop -> back to 0
+        const phase = 0.5 - 0.5 * Math.cos(2 * Math.PI * f / frames);
         state.animF = motion ? lo + (1 - lo) * phase : 1;
         state.seed = baseSeed + (every ? Math.floor(f / every) : 0) * 7919;
-        await renderCoreAsync(acx, tw, th, false, p => setBusyProgress((f + p) / frames, `RENDERING FRAME ${f + 1}/${frames}`));
+        await renderCoreAsync(acx, tw, th, false, p => onProgress?.((f + p) / frames, `RENDERING FRAME ${f + 1}/${frames}`));
         bitmaps.push(await createImageBitmap(ac));
       }
       state.seed = baseSeed; state.animF = undefined;
@@ -3671,16 +4226,49 @@ const BUILTIN = {
       rec.start();
       for (let f = 0; f < frames; f++) {
         acx.clearRect(0, 0, tw, th); acx.drawImage(bitmaps[f], 0, 0); if (track.requestFrame) track.requestFrame();
-        setBusyProgress((f + 1) / frames, 'ENCODING'); await new Promise(r => setTimeout(r, 1000 / fps));
+        onProgress?.((f + 1) / frames, 'ENCODING'); await new Promise(r => setTimeout(r, 1000 / fps));
       }
       rec.stop(); await done;
-      saveBlob(new Blob(chunks, { type: fmt.type }), `GlitchRip_${Date.now()}.${fmt.ext}`);
+      return new Blob(chunks, { type: fmt.type });
     } finally {
       state.seed = baseSeed; state.animF = undefined;
       bitmaps.forEach(b => b.close && b.close());
-      endBusy();
     }
-  });
+  }
+
+  const fileStamp = () => new Date().toISOString().replace(/[-:TZ.]/g, '').slice(0, 14);
+  const cleanFilename = value => String(value || '').trim().replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').replace(/[. ]+$/g, '').slice(0, 64) || 'GlitchRip';
+  function outputFilename(ext) {
+    const prefix = cleanFilename($('exportSuffix').value);
+    return `${prefix}_${fileStamp()}.${ext}`;
+  }
+  function canvasBlob(canvasElement, mime, quality) {
+    return new Promise((resolve, reject) => canvasElement.toBlob(blob => blob ? resolve(blob) : reject(new Error('The browser could not encode this image.')), mime, quality));
+  }
+  async function renderImageBlob(format, progress) {
+    const c = await renderExportCanvasAsync(f => progress?.(f, 'RENDERING IMAGE'));
+    if (format === 'pdf') return createPdfBlob(c);
+    return canvasBlob(c, format === 'jpg' ? 'image/jpeg' : 'image/png', parseInt($('exportQuality').value, 10) / 100);
+  }
+  async function requestExport(kind, format) {
+    if (!state.baseImg || state.exporting) return;
+    beginBusy(kind === 'video' ? 'RENDERING VIDEO' : 'RENDERING IMAGE');
+    try {
+      const blob = kind === 'video'
+        ? await renderVideoBlob((f, label) => setBusyProgress(f, label))
+        : await renderImageBlob(format, (f, label) => setBusyProgress(f, label));
+      const ext = kind === 'video' ? ANIM_FORMATS[$('animFormat').value].ext : format;
+      saveBlob(blob, outputFilename(ext));
+    } catch (error) {
+      alert(error.message);
+    } finally { endBusy(); }
+  }
+
+  $('exportPngBtn').addEventListener('click', () => requestExport('image', 'png'));
+  $('exportJpgBtn').addEventListener('click', () => requestExport('image', 'jpg'));
+  $('exportPdfBtn').addEventListener('click', () => requestExport('image', 'pdf'));
+
+  $('webmBtn').addEventListener('click', () => requestExport('video'));
 
   // ----- shuffle effect order only -----
   $('shuffleOrderBtn').addEventListener('click', () => {
@@ -3693,17 +4281,24 @@ const BUILTIN = {
   // ----- preset sharing: export / import (.json) -----
   const pmsg = txt => { $('presetMsg').textContent = txt; };
   function cleanPreset(p) {                      // imported files are untrusted: keep only known controls with valid values
-    if (!p || typeof p !== 'object' || !p.v || typeof p.v !== 'object') return null;
+    if (!p || typeof p !== 'object') return null;
+    const rawValues = p.v && typeof p.v === 'object' ? p.v :
+      p.settings && typeof p.settings === 'object' ? p.settings :
+      p.values && typeof p.values === 'object' ? p.values : p;
     const known = new Map([...document.querySelectorAll(SAVE_SEL)].filter(e => e.id).map(e => [e.id, e])), v = {};
-    for (const [k, val] of Object.entries(p.v)) {
+    for (const [k, val] of Object.entries(rawValues)) {
       const el = known.get(k); if (!el || /^(crop|en_crop)/.test(k)) continue;
-      if (el.type === 'checkbox') v[k] = !!val;
+      if (el.type === 'checkbox') v[k] = val === true || val === 1 || val === 'true' || val === '1';
       else if (el.type === 'color') { if (/^#[0-9a-f]{6}$/i.test(val)) v[k] = val; }
       else if (el.type === 'range') { const n = parseFloat(val); if (isFinite(n)) v[k] = String(Math.min(+el.max, Math.max(+el.min, n))); }
+      else if (el.tagName === 'TEXTAREA') v[k] = String(val).slice(0, 4000);
       else if (el.options && el.options.length) { if ([...el.options].some(o => o.value === String(val))) v[k] = String(val); }
     }
+    if (!Object.keys(v).length) return null;
+    if (v.en_random && !('en_grain' in v)) v.en_grain = true;
+    if (v.en_random && !('en_slice' in v)) v.en_slice = true;
     const out = { v };
-    if (Array.isArray(p.order) && p.order.length === STAGES.length && new Set(p.order).size === STAGES.length && p.order.every(id => STAGES.includes(id))) out.order = p.order.slice();
+    if (Array.isArray(p.order)) out.order = normalizeStageOrder(p.order);
     if (p.scope && typeof p.scope === 'object') { out.scope = {}; ['sort', 'chroma', 'random'].forEach(tl => { out.scope[tl] = p.scope[tl] === 'color' ? 'color' : 'global'; }); }
     if (isFinite(+p.seed)) out.seed = Math.max(0, Math.min(999999, Math.floor(+p.seed)));
     return out;
@@ -3729,7 +4324,10 @@ const BUILTIN = {
     for (const f of files) {
       if (f.size > 2e6) { skipped++; continue; }
       let data; try { data = JSON.parse(await f.text()); } catch (er) { skipped++; continue; }
-      const entries = data && data.presets && typeof data.presets === 'object' ? Object.entries(data.presets) : (data && data.v ? [[f.name.replace(/\.json$/i, ''), data]] : []);
+      const hasDirectSettings = data && typeof data === 'object' && Object.keys(data).some(k => $(k)?.closest('#sidebar'));
+      const entries = data && data.presets && typeof data.presets === 'object' ? Object.entries(data.presets) :
+        data && (data.v || data.settings || data.values || hasDirectSettings) ? [[f.name.replace(/\.json$/i, ''), data]] :
+        data && typeof data === 'object' ? Object.entries(data).filter(([key, value]) => !['app', 'version'].includes(key) && value && typeof value === 'object') : [];
       for (const [raw, p] of entries.slice(0, 200)) {
         const c = cleanPreset(p); if (!c) { skipped++; continue; }
         const base = String(raw).replace(/[<>"&']/g, '').trim().slice(0, 60) || 'Imported'; let nm = base, n = 2;
