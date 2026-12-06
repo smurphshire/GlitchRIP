@@ -89,10 +89,12 @@
     overscroll-behavior: contain;
   }
 
-  .panel-scroll::-webkit-scrollbar {
+  .panel-scroll::-webkit-scrollbar,
+  #helpReadme::-webkit-scrollbar {
     width: 5px;
   }
-  .panel-scroll::-webkit-scrollbar-thumb {
+  .panel-scroll::-webkit-scrollbar-thumb,
+  #helpReadme::-webkit-scrollbar-thumb {
     background: var(--border);
     border-radius: 3px;
   }
@@ -424,6 +426,13 @@
     text-align: center;
   }
 
+  .empty-state-app-icon {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.5));
+  }
+
   #empty-state h2 {
     font-size: 16px;
     letter-spacing: 1px;
@@ -439,10 +448,23 @@
     display: none !important;
   }
 
-  /* ===== v2 sleek green theme ===== */
-  :root{--bg-dark:#0a0b0d;--bg-panel:#0f1114;--bg-card:#15181c;--border:#23272d;--text-main:#e8ebe9;--text-muted:#79827c;--accent:#2dff88;--accent-alt:#ff4d6d;--sidebar-width:320px}
+  /* ===== dark themes ===== */
+  :root{--bg-dark:#111;--bg-panel:#171717;--bg-card:#202020;--border:#353535;--text-main:#e8e8e8;--text-muted:#a0a0a0;--accent:#d0d0d0;--accent-alt:#fff;--accent-button:#aaa;--accent-button-hover:#ddd;--danger:#999;--slider-dot:var(--accent);--brand-glitch-1:#aaa;--brand-glitch-2:#aaa;--brand-glitch-3:#aaa;--brand-r:#fff;--brand-i:#fff;--brand-p:#fff;--sidebar-width:320px}
+  body[data-theme="amber"]{--accent:#ffb900;--accent-alt:#ffb900;--accent-button:#f6dda3;--accent-button-hover:#f8e4b8;--danger:#d98282;--brand-glitch-1:#f6dda3;--brand-glitch-2:#f6dda3;--brand-glitch-3:#f6dda3;--brand-r:#ffb900;--brand-i:#ffb900;--brand-p:#ffb900}
+  body[data-theme="lime"]{--accent:#ffed00;--accent-alt:#80e46a;--accent-button:#80e46a;--accent-button-hover:#a0f18d;--danger:#d98282;--brand-glitch-1:#80e46a;--brand-glitch-2:#80e46a;--brand-glitch-3:#80e46a;--brand-r:#ffed00;--brand-i:#ffed00;--brand-p:#ffed00}
+  body[data-theme="rust"]{--accent:#d75448;--accent-alt:#d75448;--accent-button:#c97f62;--accent-button-hover:#e1997d;--danger:#e24a4a;--slider-dot:#e24a4a;--brand-glitch-1:#d9a287;--brand-glitch-2:#d9a287;--brand-glitch-3:#d9a287;--brand-r:#d75448;--brand-i:#d75448;--brand-p:#d75448}
+  body[data-theme="rgb"]{--accent:#75a5e0;--accent-alt:#da7478;--accent-button:#aaa;--accent-button-hover:#ccc;--action-button:#75a5e0;--action-button-hover:#9db0e8;--danger:#da7478;--slider-dot:#87b879;--brand-glitch-1:#aaa;--brand-glitch-2:#aaa;--brand-glitch-3:#aaa;--brand-r:#da7478;--brand-i:#87b879;--brand-p:#75a5e0}
+  body[data-theme="cmyk"]{--accent:#62b9c3;--accent-alt:#d66f9b;--accent-button:#aaa;--accent-button-hover:#ccc;--action-button:#dfc763;--action-button-hover:#ead67e;--danger:#d66f9b;--slider-dot:#d66f9b;--brand-glitch-1:#aaa;--brand-glitch-2:#aaa;--brand-glitch-3:#aaa;--brand-r:#62b9c3;--brand-i:#d66f9b;--brand-p:#dfc763}
+  body[data-theme="aqua"]{--accent:#0e94fa;--accent-alt:#81d8d6;--accent-button:#81d8d6;--accent-button-hover:#a6e8e6;--danger:#f6dda3;--slider-dot:#81d8d6;--brand-glitch-1:#81d8d6;--brand-glitch-2:#81d8d6;--brand-glitch-3:#81d8d6;--brand-r:#0e94fa;--brand-i:#0e94fa;--brand-p:#0e94fa}
+  body[data-theme="monochrome"]{--accent:#decca2;--slider-dot:#decca2;--accent-alt:#fff;--accent-button:#aaa;--accent-button-hover:#c0e4c0;--danger:#999;--danger-hover:#d08aa8;--brand-glitch-1:#c0e4c0;--brand-glitch-2:#c0e4c0;--brand-glitch-3:#c0e4c0;--brand-r:#aaa;--brand-i:#aaa;--brand-p:#aaa}
   .brand-header{padding:16px 20px}
-  .brand-title{background:none;-webkit-text-fill-color:var(--accent);color:var(--accent);font-size:17px;letter-spacing:3px;font-weight:800}
+  .brand-title{background:none;font-size:17px;letter-spacing:3px;font-weight:800}
+  .brand-glitch .brand-color-1{color:var(--brand-glitch-1);-webkit-text-fill-color:var(--brand-glitch-1)}
+  .brand-glitch .brand-color-2{color:var(--brand-glitch-2);-webkit-text-fill-color:var(--brand-glitch-2)}
+  .brand-glitch .brand-color-3{color:var(--brand-glitch-3);-webkit-text-fill-color:var(--brand-glitch-3)}
+  .brand-rip .brand-r{color:var(--brand-r);-webkit-text-fill-color:var(--brand-r)}
+  .brand-rip .brand-i{color:var(--brand-i);-webkit-text-fill-color:var(--brand-i)}
+  .brand-rip .brand-p{color:var(--brand-p);-webkit-text-fill-color:var(--brand-p)}
   .brand-tag{background:transparent;border-color:transparent;color:var(--text-muted)}
   .offline-note{display:none}
   .panel-scroll{gap:0;padding:4px 16px 24px}
@@ -451,42 +473,53 @@
   details.effect-group[open] summary{border-bottom:none;color:var(--text-main)}
   .group-body{padding:2px 2px 16px;gap:13px}
   .btn{border-radius:6px;background:var(--bg-card)}
-  .btn-primary{background:#22c96d;border-color:#22c96d}
-  .btn-primary:hover{background:#35dc80;color:#04100a}
+  .btn:hover{border-color:var(--accent-button);color:var(--accent-button)}
+  .btn-primary{background:var(--accent-button);border-color:var(--accent-button);color:#17140a}
+  .btn-primary:hover{background:var(--accent-button-hover);border-color:var(--accent-button-hover);color:#17140a}
+  .btn-theme-action{background:var(--action-button,var(--accent-button));border-color:var(--action-button,var(--accent-button));color:#17140a}
+  .btn-theme-action:hover{background:var(--action-button-hover,var(--accent-button-hover));border-color:var(--action-button-hover,var(--accent-button-hover));color:#17140a}
+  body[data-theme="rgb"] .btn-theme-highlight{background:#87b879;border-color:#87b879}
+  body[data-theme="rgb"] .btn-theme-highlight:hover{background:#9ac78e;border-color:#9ac78e}
+  body[data-theme="cmyk"] .btn-theme-highlight{background:var(--accent);border-color:var(--accent)}
+  body[data-theme="cmyk"] .btn-theme-highlight:hover{background:#7bc5cd;border-color:#7bc5cd}
   textarea{background:var(--bg-card);border-color:var(--border);color:var(--text-main)}
-  .btn-danger{color:#ff7d94;border-color:var(--border)}
+  .btn-danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,transparent)}
+  .btn-danger:hover{background:color-mix(in srgb,var(--danger-hover,var(--danger)) 12%,transparent);border-color:var(--danger-hover,var(--danger));color:color-mix(in srgb,var(--danger-hover,var(--danger)) 70%,white)}
   input[type=range]{height:3px;background:var(--border)}
-  input[type=range]::-webkit-slider-thumb{width:12px;height:12px;border:none;box-shadow:0 0 0 3px rgba(45,255,136,.15)}
-  input[type=range]::-moz-range-thumb{width:12px;height:12px;border:none;border-radius:50%;background:var(--accent)}
-  .toggle-pill button.active{background:rgba(45,255,136,.1);border-color:rgba(45,255,136,.4)}
+  input[type=range]::-webkit-slider-thumb{width:12px;height:12px;border:none;background:var(--slider-dot);box-shadow:0 0 0 3px color-mix(in srgb,var(--slider-dot) 15%,transparent)}
+  input[type=range]::-moz-range-thumb{width:12px;height:12px;border:none;border-radius:50%;background:var(--slider-dot)}
+  .toggle-pill button.active{background:color-mix(in srgb,var(--accent) 10%,transparent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
   #viewport-wrapper{background-image:none;background-color:var(--bg-dark)}
   #topbar{background:var(--bg-dark)}
   #empty-state{background:transparent;border-color:var(--border)}
-  #empty-state h2{color:var(--accent);letter-spacing:3px}
+  #empty-state h2{color:var(--text-main);letter-spacing:3px}
 
   /* ===== v3 ===== */
   .sw{margin-left:auto;margin-right:10px;display:inline-flex;cursor:pointer}
   .sw input{-webkit-appearance:none;appearance:none;width:28px;height:16px;border-radius:8px;background:var(--border);position:relative;cursor:pointer;margin:0;transition:background .15s}
   .sw input::after{content:"";position:absolute;top:3px;left:3px;width:10px;height:10px;border-radius:50%;background:#8a928d;transition:left .15s,background .15s}
-  .sw input:checked{background:rgba(45,255,136,.25)}
+  .sw input:checked{background:color-mix(in srgb,var(--accent) 25%,transparent)}
   .sw input:checked::after{left:15px;background:var(--accent)}
   details.effect-group.off .group-body>*:not(:first-child){opacity:.38}
   details.effect-group.off summary>span:first-child{color:var(--text-muted)}
   #topbar{gap:8px;flex-wrap:nowrap}
   .tb-group{display:flex;align-items:center;gap:6px}
   #topbar .btn{padding:6px 10px}
+  #topbar .btn.topbar-icon-btn{width:32px;height:30px;padding:5px;display:inline-flex;align-items:center;justify-content:center}
+  .topbar-icon-btn svg{width:16px;height:16px;flex:none}
+  .topbar-app-icon{display:block;width:24px;height:24px;flex:0 0 24px;object-fit:contain;transform:scale(1.2)}
   #topbar select,#seedInput{width:auto;background:var(--bg-card);border:1px solid var(--border);color:var(--text-main);padding:6px 8px;border-radius:6px;font-size:12px;outline:none}
   #exportSuffix{width:128px;background:var(--bg-card);border:1px solid var(--border);color:var(--text-main);padding:6px 8px;border-radius:6px;font-size:12px;outline:none}
   #seedInput{width:78px;font-family:monospace}
   #zoomLabel{font-family:monospace;font-size:11px;color:var(--text-muted);min-width:38px;text-align:center}
   .btn:disabled{opacity:.35;pointer-events:none}
-  .btn.hold-on{border-color:var(--accent);color:var(--accent)}
+  .btn.hold-on{border-color:var(--accent-button);color:var(--accent-button)}
   @media (max-width:1100px){.status-info{display:none}}
   canvas#mainCanvas{max-width:none;max-height:none;transform-origin:center;will-change:transform}
   #canvas-container.pannable{cursor:grab}
   #cropOverlay{position:absolute;inset:0;pointer-events:none;z-index:5}
   .cbox{position:absolute;border:1px solid var(--accent);box-shadow:0 0 0 9999px rgba(0,0,0,.58);pointer-events:auto;cursor:move;
-    background-image:linear-gradient(rgba(45,255,136,.25),rgba(45,255,136,.25)),linear-gradient(rgba(45,255,136,.25),rgba(45,255,136,.25)),linear-gradient(rgba(45,255,136,.25),rgba(45,255,136,.25)),linear-gradient(rgba(45,255,136,.25),rgba(45,255,136,.25));
+    background-image:linear-gradient(color-mix(in srgb,var(--accent) 25%,transparent),color-mix(in srgb,var(--accent) 25%,transparent)),linear-gradient(color-mix(in srgb,var(--accent) 25%,transparent),color-mix(in srgb,var(--accent) 25%,transparent)),linear-gradient(color-mix(in srgb,var(--accent) 25%,transparent),color-mix(in srgb,var(--accent) 25%,transparent)),linear-gradient(color-mix(in srgb,var(--accent) 25%,transparent),color-mix(in srgb,var(--accent) 25%,transparent));
     background-size:1px 100%,1px 100%,100% 1px,100% 1px;background-position:33.3% 0,66.6% 0,0 33.3%,0 66.6%;background-repeat:no-repeat}
   .cbox .h{position:absolute;width:11px;height:11px;background:var(--accent);border-radius:2px;margin:-6px 0 0 -6px}
   .h[data-h=nw]{left:0;top:0;cursor:nwse-resize}.h[data-h=n]{left:50%;top:0;cursor:ns-resize}.h[data-h=ne]{left:100%;top:0;cursor:nesw-resize}
@@ -501,20 +534,71 @@
   #topbar{position:relative}
   #progressBar{position:absolute;left:0;right:0;bottom:0;height:3px;pointer-events:none;opacity:0;transition:opacity .25s}
   #progressBar.on{opacity:1}
-  #progressBar i{display:block;height:100%;width:0;background:var(--accent);box-shadow:0 0 8px rgba(45,255,136,.7);transition:width .12s linear}
+  #progressBar i{display:block;height:100%;width:0;background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 45%,transparent);transition:width .12s linear}
   .pmsg{font-size:11px;color:var(--text-muted);line-height:1.45}
   .pmsg:empty{display:none}
   body.busy #sidebar{pointer-events:none;opacity:.55}
   body.busy #topbar button,body.busy #topbar select,body.busy #topbar input{pointer-events:none;opacity:.6}
+  #menuButtonGroup{position:relative}
+  #toggleSidebarBtn{width:34px;padding:5px 8px;font-size:17px;line-height:1}
+  #settingsMenu{position:absolute;top:calc(100% + 8px);left:0;z-index:30;width:310px;max-width:calc(100vw - 24px);padding:16px;background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;box-shadow:0 14px 38px rgba(0,0,0,.55)}
+  #settingsMenu[hidden]{display:none}
+  .settings-heading{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px}
+  .settings-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+  .settings-item{min-width:0}
+  .settings-item.wide{grid-column:1/-1}
+  .settings-label{display:block;margin-bottom:4px;font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.6px}
+  .settings-value{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--text-main)}
+  .settings-divider{height:1px;background:var(--border);margin:14px 0}
+  .settings-theme-row{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:end;gap:8px}
+  .settings-theme-control{min-width:0}
+  .settings-app-icon{width:40px;height:40px;object-fit:contain;justify-self:center;transform:scale(1.2)}
+  #helpMenuBtn{justify-self:end}
+  .settings-copyright{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:10px;line-height:1.3;color:var(--text-muted)}
+  #themeSelect{width:100%;background:var(--bg-card);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:6px;font-size:12px}
+  #quickExportDialog,#helpDialog{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);margin:0}
+  #quickExportDialog{width:min(560px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);padding:0;border:1px solid var(--border);border-radius:8px;background:var(--bg-panel);color:var(--text-main);box-shadow:0 14px 38px rgba(0,0,0,.55)}
+  #quickExportDialog[open]{display:flex;flex-direction:column}
+  #quickExportDialog::backdrop{background:rgba(0,0,0,.72)}
+  .quick-export-header{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}
+  .quick-export-header h2{margin:0;font-size:13px;letter-spacing:1px;color:var(--text-main)}
+  .quick-export-content{min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .quick-export-field{display:flex;min-width:0;flex-direction:column;gap:5px;font-size:11px;color:var(--text-muted)}
+  .quick-export-field input[type="text"],.quick-export-field select{width:100%;background:var(--bg-dark);border:1px solid var(--border);color:var(--text-main);padding:7px 10px;border-radius:4px;font-size:12px}
+  .quick-export-preset-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}
+  .quick-export-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:10px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:6px}
+  .quick-export-summary-item{min-width:0}
+  .quick-export-summary-label{display:block;margin-bottom:3px;font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px}
+  .quick-export-summary-value{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--text-main)}
+  .quick-export-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .quick-export-section{min-width:0;padding:12px;background:var(--bg-card);border:1px solid var(--border);border-radius:6px;display:flex;flex-direction:column;gap:10px}
+  .quick-export-section h3{margin:0;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text-muted)}
+  .quick-export-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .quick-export-slider{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--text-muted)}
+  .quick-export-slider span{display:flex;justify-content:space-between;gap:8px}
+  .quick-export-slider output{color:var(--text-main);font-family:monospace}
+  .quick-export-slider input[type="range"]{width:100%}
+  .quick-export-preview-frame{height:140px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px;background:var(--bg-dark);border:1px solid var(--border);border-radius:4px}
+  .quick-export-preview-frame canvas{display:block;max-width:100%;max-height:100%;object-fit:contain}
+  .quick-export-preview-empty{font-size:11px;color:var(--text-muted)}
+  .quick-export-checkbox{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--text-muted)}
+  body.busy #quickExportDialog .quick-export-content{pointer-events:none;opacity:.6}
+  @media(max-width:600px){.quick-export-columns{grid-template-columns:1fr}}
+  #helpDialog{width:min(820px,calc(100vw - 32px));max-width:none;height:min(84vh,760px);max-height:calc(100vh - 32px);padding:0;border:1px solid var(--border);border-radius:8px;background:var(--bg-panel);color:var(--text-main);box-shadow:0 14px 38px rgba(0,0,0,.55)}
+  #helpDialog[open]{display:flex;flex-direction:column}
+  #helpDialog::backdrop{background:rgba(0,0,0,.72)}
+  .help-dialog-header{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}
+  .help-dialog-header h2{margin:0;font-size:13px;letter-spacing:1px;color:var(--text-main)}
+  #helpReadme{flex:1;min-height:0;margin:0;padding:16px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:16px;line-height:1.55;color:var(--accent-button)}
+  @media(max-width:600px){#settingsMenu{width:min(310px,calc(100vw - 24px))}}
 </style>
 </head>
-<body>
+<body data-theme="monochrome">
 
   <!-- LEFT COLLAPSIBLE SIDEBAR -->
   <aside id="sidebar">
     <div class="brand-header">
-<span class="brand-title">Glitch<span style="color: #808080; -webkit-text-fill-color: #fff700; background: none;">Rip</span></span>
-
+      <span class="brand-title"><span class="brand-glitch"><span class="brand-color-1">G</span><span class="brand-color-2">l</span><span class="brand-color-3">i</span><span class="brand-color-1">t</span><span class="brand-color-2">c</span><span class="brand-color-3">h</span></span><span class="brand-rip"><span class="brand-r">R</span><span class="brand-i">I</span><span class="brand-p">P</span></span></span>
       <span class="brand-tag">v3.3.1</span>
     </div>
 
@@ -526,7 +610,7 @@
         <div class="group-body">
           <input type="file" id="baseImageInput" accept="image/*,.heic,.heif,.hif,.avif,.webp,.gif,.bmp,.tif,.tiff,.jfif,.jpe,.svg,.ico,.apng" class="hidden">
           <div class="btn-grid">
-            <button class="btn btn-primary" onclick="document.getElementById('baseImageInput').click()">Upload Image</button>
+            <button class="btn btn-primary btn-theme-action btn-theme-highlight" id="uploadImageBtn" onclick="document.getElementById('baseImageInput').click()">Upload Image</button>
             <button class="btn btn-danger" id="resetAllBtn">Reset Studio</button>
           </div>
 
@@ -563,12 +647,12 @@
       <details class="effect-group" open id="presetPanel">
         <summary>Presets & Randomize</summary>
         <div class="group-body">
-          <button class="btn btn-primary" id="randomBtn">Randomize Look</button>
+          <button class="btn btn-primary btn-theme-action btn-theme-highlight" id="randomBtn">Randomize Look</button>
           <div class="control-row"><div class="control-header"><span>Presets</span></div><select id="presetSelect" data-nosave></select></div>
-          <div class="btn-grid"><button class="btn" id="presetLoadBtn">Load</button><button class="btn btn-danger" id="presetDelBtn">Delete</button></div>
-          <input type="text" id="presetName" data-nosave placeholder="Name this look…">
+          <div class="btn-grid"><button class="btn btn-theme-action" id="presetLoadBtn">Load</button><button class="btn btn-danger" id="presetDelBtn">Delete</button></div>
+          <input type="text" id="presetName" data-nosave placeholder="Name this Preset...">
           <button class="btn" id="presetSaveBtn">Save Current as Preset</button>
-          <div class="btn-grid-3"><button class="btn" id="presetExportBtn" title="Download the selected preset as a shareable file">Export</button><button class="btn" id="presetExportAllBtn" title="Download all of your saved presets">Export All</button><button class="btn" id="presetImportBtn" title="Load preset files shared by others">Import</button></div>
+          <div class="btn-grid-3"><button class="btn btn-theme-action" id="presetExportBtn" title="Download the selected preset as a shareable file">Export</button><button class="btn btn-theme-action" id="presetExportAllBtn" title="Download all of your saved presets">Export All</button><button class="btn" id="presetImportBtn" title="Load preset files shared by others">Import</button></div>
           <input type="file" id="presetImportInput" accept=".json,application/json" multiple class="hidden" data-nosave>
           <div class="pmsg" id="presetMsg"></div>
         </div>
@@ -1621,10 +1705,9 @@
       <details class="effect-group" open>
         <summary>Export IMG</summary>
         <div class="group-body">
-          <div class="btn-grid-3">
-            <button class="btn btn-primary" id="exportPngBtn">PNG</button>
-            <button class="btn btn-primary" id="exportJpgBtn">JPG</button>
-            <button class="btn btn-primary" id="exportPdfBtn">PDF</button>
+          <div class="btn-grid">
+            <button class="btn btn-primary btn-theme-action" id="exportPngBtn">PNG</button>
+            <button class="btn btn-primary btn-theme-action" id="exportJpgBtn">JPG</button>
           </div>
           <div class="control-row">
             <div class="control-header"><span>Export Scale</span></div>
@@ -1661,10 +1744,10 @@
           </div>
           <label class="checkbox-row"><span>Engage Full Distortion Flux</span><input type="checkbox" id="animMotion" data-nosave checked></label>
           <div class="control-row" id="animStartControl">
-            <div class="control-header"><span>Loop Start Offset</span><span class="control-val" id="animStartVal">12%</span></div>
-            <input type="range" id="animStart" data-nosave min="0" max="50" value="12">
+            <div class="control-header"><span>Loop Start Offset</span><span class="control-val" id="animStartVal">0%</span></div>
+            <input type="range" id="animStart" data-nosave min="0" max="50" value="0">
           </div>
-          <button class="btn btn-primary" id="webmBtn">Record Glitch Animation</button>
+          <button class="btn btn-primary btn-theme-action" id="webmBtn">Record Glitch Animation</button>
         </div>
       </details>
 
@@ -1673,10 +1756,337 @@
 
   <main id="viewport-wrapper">
     <header id="topbar">
-      <div class="tb-group">
-        <button class="btn" id="toggleSidebarBtn">☰</button>
+      <div class="tb-group" id="menuButtonGroup">
+        <button class="btn" id="toggleSidebarBtn" type="button" aria-label="Collapse tools panel" aria-controls="sidebar" aria-expanded="true" title="Collapse tools panel">←</button>
+        <button class="btn" id="settingsMenuBtn" type="button" aria-label="Open settings menu" aria-haspopup="dialog" aria-controls="settingsMenu" aria-expanded="false" title="Settings">☰</button>
+        <div id="settingsMenu" role="dialog" aria-label="Studio settings" hidden>
+          <div class="settings-heading">Image details</div>
+          <div class="settings-summary">
+            <div class="settings-item"><span class="settings-label">GlitchRIP filename</span><span class="settings-value" id="menuExportFilename">GlitchRip</span></div>
+            <div class="settings-item"><span class="settings-label">Preview quality</span><span class="settings-value" id="menuPreviewQuality">Full</span></div>
+            <div class="settings-item"><span class="settings-label">Original file size</span><span class="settings-value" id="menuOriginalFileSize">Not loaded</span></div>
+            <div class="settings-item"><span class="settings-label">Estimated PNG export</span><span class="settings-value" id="menuPngEstimate" title="Estimated from a 1024-pixel sample; actual PNG size may vary.">Not loaded</span></div>
+            <div class="settings-item"><span class="settings-label">Image dimensions</span><span class="settings-value" id="menuImageDimensions">Not loaded</span></div>
+            <div class="settings-item"><span class="settings-label">Video estimate</span><span class="settings-value" id="menuVideoEstimate">—</span></div>
+            <div class="settings-item wide"><span class="settings-label">Original filename</span><span class="settings-value" id="menuOriginalFilename">Not loaded</span></div>
+          </div>
+          <div class="settings-divider"></div>
+          <div class="settings-theme-row">
+            <div class="settings-theme-control">
+              <label class="settings-label" for="themeSelect">UI theme</label>
+              <select id="themeSelect">
+                <option value="monochrome" selected>Basic</option>
+                <option value="amber">Amber</option>
+                <option value="lime">Lime</option>
+                <option value="rust">Rust</option>
+                <option value="aqua">Aqua</option>
+                <option value="rgb">RGB</option>
+                <option value="cmyk">CMYK</option>
+              </select>
+            </div>
+            <img id="settingsAppIcon" class="settings-app-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAHhlWElmTU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAACQAAAAAQAAAJAAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAAECgAwAEAAAAAQAAAEAAAAAAlNz6EQAAAAlwSFlzAAAWJQAAFiUBSVIk8AAAHGJJREFUeAHl22mMnld1B/A7mz0e7/syY3u8xUs2spWEQMhGKyiUVAWqErYAoYiKqlKrlERFalU1AXVhKV9aIQgKBRWpQEgIbUlIQzYgZHHsOF7ixMt4G+9je2Y8M/b0/M7jZzyTOC1fKlXiWu+87/u8dznL//zPufd53PCpP/r08MaNL5aGhobya9muu/6G4VD81/bVGO3X0vG10r+S9i0tLaU2VGtra471ffLkyWXSpEmlubk5r/nN55aWcfX853xvamrKfuPHj8/QM1dzrDFx4sQY2/Kauepr+tXr62QerQ7fcePG5e/1dbLUv2XHc/ypJD/HDy4Z7GXR/v7+MEJTmTlzZhkYGMzFp0yZUrq6dpahoaGcQb+TJ0+msU6fPpXvg4OD+VvOM2FCjmsJwYaHh8v06TNyrN+OHTtWJk6aWIYGh8qRI4fLvHnzy/793TnHhLa2cuLEiXL61Kkw+OTCcAMDA2GwScX8R48eSTldJ+fp06dzTQZgtMGYc3i4upY/jPpzTgMYSCkWra3Z2jqhnDo1FIL0FooPx78dO3aMTKzfqRCwubkllOlJFEwIhctwb5k5a1Z6nIcPHToYwjbGqyR6WmKNoVDi+PFjyUQMTKnasJQ/dPBgijxnzpwyPoysK5S1xW+UZcCBgZMps7GzZ89Og9Ghqak5jTVK5zEfX2OAyuMT0nKU4kmetTAP7Nq1KxWkrOszZswohw8fTsvzCsGEBqtTsr2jIxfkHdebW3i/lGlTp5bWMND06dPTcDph4t7wNMVOnDie11vHt5Zp06YlYtrC440mjZ6DQ4Ox7qE0ZsfCjtJztKfs3r0rZerp6TFdOuPkyf5EDGSeq53TAM3NTWXu3HlpBEKDJMWkS9DVeNOkEAEpwqO390RZvmJFLNhali1bVvr6+kPIg+HdE2XF8uWhyPTSHwIdPHCwTJk6pcyaNTtmGk4PmUMYbHhhfenpOVra29vL1q1bE2Ezw8iLF3dGv8Gyd9+eWG98mR7XemNtCs6IUGK0/v6+CIejIyGJiip0VGGYgr/qzxgD1CRy+vRwCrh79+6E/YEDB2LSUzG0qhUYAbQaGwfLwOBAGQzBxo1rKctDycsuuyLfeW3z5k3hkfGJktmz55SDBw+U9lntiRgGXLZ0adm2fVtClgHnz5+fxugJJV56aUt6c9Wq1THuYDkdaxq/b+/eVLKvrzfWWZHqHD9+vBwPxDCwzzXvDAYioXRoqC8NoXPtwBwYf8YYgOfEbVvbxLJn954CfuB9MiaaHd46HURyPLwk7hobGxIh/X19pbNzSbno4otD+cvLggULEr6DYRgEJB7bF7SXo8EL0IT4OjoWljlzZpfDgaxly5YHUnrTwPv27Svbt72S3hViUID8LrzwwnIsAl9/hrvmmreW7du3J4cgvRcDmeJn7tw5GTbW3L9/f6C2pcyKz8ePHR8hSvOObmMMAELZIs4GTg6UvXv3JJx5FxdMCGsOBOwZAD9QFsSuvvotZd78eeGBqWHA1rJv395yImCPBxYtXFT6QkiGgigoWrRoURk3flzZ391dtoXCGu+tX/d8IG9qIkoc4xcePG/lyhy7c+fOMmXylJxjyZIlZevLW8uGDRtKX29vufjiN5Tu7n0Zqow2d+7cXFe4yQA8X2eHXPDMnzEGAB0dMTIFEd+JgFRr68yYvDuJjhfl/vnzF5Qbbrwx41LsazIAgWKK0hjjFy5cWPoiRjH09m3b0mBcNSeE2x/CMoZ4lu7Ebm8gYe+evUmMjEthRqzmHC4TA5kzIkvs2tVVnnzyiVzTH7Lu2bMnDeA7wu0NowgH+jCi8D4XEY4xAG96iVdC8bbBwoJVTbIwvLd69ZogsFmR0g6lIcS51Ckfg/GKIEIeOBbQY/VdO7tynLlAeO1zz2U6rInPWI2CixcvTtgeidCT5+ssMnfO3HL0yJHyi5//PB2UA+JPXRMIozp9MwgOkpW8pNYKffWos++vMYC47YtQQHJaxkwYBbtffvkVGZcmE2NTA67YntHaQrGBQNDkqdNK24S2KGqiYGltS7Q0BF9AwL69+yL1tYZnd0RKPV1aIrSeX/t88MGc9A4E6rs3QkhBZF4ZSB2xaePGsmnTxnQIGScFEudEfB85cjSUPJSGXhCcsSdkYxTo0YSbPuYy7n/kAN5ixTlnEMBDK85bGXE3OVl4ypSpEZczy4qVq8upyMMnAmYHwhBD8RlZtgScE/+xsFQ2PsZPD+tj+IsiRieFkTZv2ZIEtrNrZ5k1c1bGOUPKNNIvhG144YVy4UUXlpYMqRdybuyvzYwxmpzfG/Mpuij3hksuSSMhPmFVN7AXoueKf33GIIDl5PsdO7bneIKx8oFIPxQXu7ylAlSwILamMBhDnQqPtsXiYo5BZBKNJ/v7T5RjQWoKn4VBijff/IGyI9Lfffffl7yCvOR1qBuOFCwzMKx1cMPoJu9TRjW694xR/L7xxRdzzVPxG57BUbhMSGpknBxj+nr7MuuQUxtjAOlOcYJ9NXFEiHFhmPe8931Zkj737DPhqZaqigsllcfKWcqJPTlctTcxiLKG3YSAHsM2NjVm7A+HkBe/4ZLIHPPLt7/9rTDG9jDs3PJSoAPX7NmzO5U0H66BjrpZC8rqag+n8DpyVi8opkDd2vPmzUvZJwWXZDkeBt606cUwQD1bkPXZj1FfhzcRFevWVr7yqqvKn/7ZbWXPrt3JtDMjPKYHGhiBpSnWE3GKMMXw+CTEakdXw04fFuddpax6Y2PEtP3Frbd+oqxZc355Yf365AdoqMfxkT5ZS7R3pGLqEOyO3DRrQifDVRu2xvS+/YZ4v/SSS8v5F1yQ66oWpVkGqtvZT3HFwhkvISxGnx+p6MYb3xbw2hDF0MkgvWmRuBpi0arColh8LW1BeDyDP2bPmZfFzuTgC4q2BiE2RWzXCGkKwzHGhEDPwYOH4nNDef/NNycytr70UipUC2fv0RVcUVWigzk/D3tRXGOI7RFOlAVxcyPOt7/jHYEKm7bYXwRXSen7D+zPfrWBjW9aunTZX77y8ss+p/fBXUq5/IrfKB/44IfTUyZVuORGJrzou1gcCkOItfb2BWkUEJSqchsbhlkYmxSpbCiEgxAhoMwGWQhSoIjxObPnBvktLA8//JOUY/SfehdKaCGBgyiE6ISfRh6cMzOQsLizs5x//gVZxPlNX2lcWTw1nAI9R0LGuo3hgEqxk5xafufdN2XutAijaFKXNDU8NJywBKldXV3ln//p+7lxUc3ZLYo91aBQuvrNbyk33XRTGRdkivnNh2z75e3gCuX2tuAAnHBFGP2pp36RjhD7jIM0ebTaWNn9xfrhVg7QwJmRLohyWUq2gWoOQyndFWMTQ0ZFHDTsicqWIRFiXRSNQYD9szj6wAc/VFavWpMCpOdi0WTojPnx6Vmhcs8995QnoiJ7/vm1YeW2hFdbW1g7kKG/WuHFCJ8HH/xxUbquWHFepk5KSHnSI68yPGIUZt37ust5552XHhXb0ATGB4MIVaD6qiy1qUHS0yIs33jllVk9qloZd3L0ExIylPnJ0RfMdyBCQNqko3m0MQYQw6z4yU9+quyO0jIPLnLTQ1jR31CWLl1S1q59rnz+c3dlirGQSmsoPIuI5H6wY0zeUQ7HROVHDzxQVq1elTs4FaT0eCr6CDd9T4RgS2M3SVCenztvbmYdJ0CykT7mtZ4zBBsliGsJFBkjrOw5fJ575uAESnbHpk5/+xrO5Bh7npoHxpCgRa67/vqs6FizVqLO8/bw69etLXd//Wthu4ZMeWqBzPWx91cbmFiceREWdG16tG/cfXd4rz9j8lgUSj09R8rJELotYnRqKNPe3pEE2tHRkYJeGrtL5xJbtmwO5fsStsIO8YFwe0d77BQvys+HohDbsnlz1htr164NOdeV9ZFZkCUESM/OLmqDp0DxZwwHSIFXX/2W8GycxQV0BgNqTmEUNk3hTZXcnV/9anKDwgUkecs4IeGdd+cGB+wNBClXCQshoAnO9957b/m997yv9Ef/aTHHuMgkNkGOxXYHf6gwsb65CN/dvTd2ehcnmuxRlNyvvPJKKmrvMCVCQJXZE1lLvDs3sLYwW9K5JDMG7lGXGA8JkF5nkTEGsKXU8UCkJ6yKOXlUrE6eOjl3YWpsiDgcitZNtQWC9vos3B3f9ZERKA5JSty3/eZvJYx3RNrauvWlgGIQLsaNcNwe1+aEtxla0cKD6vjPf/5v4yzgeCpkPWF1PNDQHCE5LtbsCdRRCDM2hZzOKqVPPHE0j8l2Bwf9Z1aKKlsOq5U33xgDvOnqq7PCAt1KcWlLaakGn1Hu+cbXkjxUimINDBGKGLMXcI5HQGMQGMZXeKj5O4ILVG1S5UMPPZgHK75je8WTzLErNjIaxRyetk0MBg80vBxpGosfD55AXlifh5GcpriCNOeEjCnd6sNxiqCLYl9xx+2fSYOMVj7H5gzxx4SdkUMRGYuyYuWear8tVteFV6Q28U1RXq9aQ4aD0xc5FnwZI+465SkRA4lreXheeBk52deDq6Im3iIltiRaoOdnP3sy5XAa7DrlhaFihmwQJR2TmVz4nDMYgkyn4viuL0LMtf374zgv0vcHI7MpyM7KXEk+ggDxzGvdMUDqkPsRnHd51caDchYFb5WdSpACMoCJZYALLrgwzwL0kX+FAMYWOozqaEutcNGFM/N8jzHMmfv1eD8SscybjtiO9RzLtSEqc1AobZsNBeSdMiV2qWfKa31kARw0LnTjIMbCZbbDl15+RaTXn5Rnnv5lpfmZvyMGkFIopQkBEziTZ20LIhneB32w96K0TUxIl6Sk4rv+hhtTcV63hUU88u+OOANAhgR0Rkgwijs6MyeYqx+cBNkJOvHFBY67vHATx2R4xjpDQwPl+9/9t0jLS3OP4gzDQc2iRYvLocNHsi9djKWLTLUy6ounf/mUyyNtxADO8jQFCaXBDbScBTY3tyYRIRBGkEuRnfMBMaVwISwIOprK3B9jnQqBsN+yQAko12cKssbRSIUE0xySKqu3xI5Q/SF1OTBpCOFxBSU4wrs9BuN+NwwALaPb7bffUZYsXR6nxFVKJn+iOcLBgYk5RrcRA4hbCsTqI6Vv9I4FYyOThNKYmcGChOB9RhOf4CdeKdkfpPWhD9+S4dLWFjdTAqJq8YzVqP3V8Lbddp7vvul3UxYpEKGRYePGjeWOz9yWBJqnRnEdwjTCewkbRRFZcoMWMiuXtQ0bNmRarDOHzRikUa0enx3P/BkxQPW9MoBNSkNDdePRIMfhFKa4fbdqMY+1QjlNCSv3gvfb3/6OMhBw7OqKI6kYa3FzEJaBNCdH4M4YfmdA322cWmPTpZ/SGh8IFRZIxSPshKlxZNTEeV0ayyjX33BDIOvYyLoQAKUTJ7Ynaoyt++f4nCX+VPVxTBrCjgYJAbFq/JCemBpH31IeUhPnvOt4itBCZ1vk876AW3OECU9RSsvUFQYUx9Cgv89uuDBshTJuakjv8nBnZ2cqYjw5ao5irDVrzi+3/fntcYi6KMfjEel5aCh2mHH6ZE5jvISs+mLTpk3xeUzxe7YOUGoiGI1gdauEHIr6em7W7k5rq8OQIL7IAGDrnYfFap1nT7mPECQK2oQA8zSi+eMaj0aAx1yVkPYFwk3I1A2BpufDkM4H8Qn3IDae7+xckrm/JdDa1NQSN056klD9hsv019dJ83e+869l3fp1Y+a3zog53GiEAoNYuG7gKZ86bHALzJkbAtRUaryujxcIumvjXh6BQab+ndIUpBCDEBLaNNf8Ltc7gLX50UchpR+DZ5iEkaEHjKVoXMLw3tUUGkQypm/mW7NmdfDC+vLE44+nURRdo9sIB4BcfbJ7amjkcvaV3iYF2S1e0hn1+u4wVHWo1t29P6As61Z3drD3M08/Xa6PDVVHR3sSXWiSqKgh73CUsvv2xelMoGR0UzscOnQ4y1Vnk+OC7aVfhoIsRvFK9JxRuDYyAjcv5yl4FsVhzI4I0x/96IHyvcgWMhg0K+9HtxFNTbo1bkheetkVCSMdVVtp+YRvieLlojSSvTzYi3HbZEwsrdlrS4O3fOQjQZrNUaxMzltmrlGC8Az9V3/9N5niTp88yzknw6iMhGyXLFma5SyBGwPaYC+V1VkKAjviFEpYjQ+yzLohEDE+kEEmoQzJrZFGH3/8sURhhSjEeZaYGWIkBHx54oknMs9jWBMgD9WejZGS8pprrsk9tdvUSMZtK6ezkyZNHCEuC6jSKMobbrIKLUZQ7akmaz7A0FjeXHlwGmEE8sg1zwsiBFSXnKNPej7kdONlYxDanXfeWb78xS+EA6aU6RE2iqHxkbKrHeO20hwGue22z5TOIFPcgv2zZI656nb2U1xZHyRhny4FaWKoZlMKtXcsyvM2VhanFBdzDMTqSmkVJSgbp/CgpBMaHtDwhP0/9hcyYlqJLJVCUFMY3mamrtsppQ9jYnqckl6O8Qz97LPPlLvuujOrzBriHMdY9TH5rZ/4w5CpJfuTrSZ78owxAOs8/sRjcZ42K8klIu5MZ6mkKVj2SPntd74r2d4C4tKt7u2R+jQ7uLwzHFWY7OAeoP2AEFG9afb67ihpwgyfiPO+GEM56wgF5wQnY7ssdISh9RAYQxiHIN3AoYz7CY/+9JGyOEgZD+jPSBzTH3e5J0+Zlo6rs1UufubPGAO49tCDD0a8jctYVIHxpMUshEhWR/79i89+NjkAfAlGaAVS7WUC5B4h5oMUDzYooaFl5apVCXHHUxQ3dwyMOdTrg0mcOEA/t+Wwu3ndUzgW6zPMjCBIxZSdK0OrNR544IcjxiMz5Y1TSuvnbhQ5X91eYwCbkgd//B9Zx8faVcsPPHEqDzKWLTuv3H7HHQnlrq6dsVBj1N9L02hieMaM6RnrFpRZxL4nOD728Y+Xz931uajI4lZ2nBojPvDujR1ifxydVZ4byO220yGGI3waOeaVFZIM1QvhEIixtkykCv3h/ffnabX+tTMEHs8vWtxZ3hwn1K9uI1lg9A//8s1vZjZgXfnWTQ8TZpoJSHkwYfmKleULX/pyeeThh8tP4jxfepSTVWPbtm1La9vZSWfXXnddVm69cY7w2KOPhVKeOWhNVOEWGy8ekwGQKMUgTs0BQcePxfkkdMTv1kCYdUUnI0wMLtIeeeThcs211+bajGAe89lT2IL/wftvHskKOSD+jDEA64Iapv7+975bPvrRj0VpuyP7Vjc2qnMCF5wbei7ghrhz9NZrr4uT4rXpMeN50m3w5ctX5EmP3P/Sls3pWSQEskivbviBwoSmJLJzurO7qysUrjZKjTEnREmJFSlWu0hz2DrjEsZcF0f0b7zyqrhfsUuJkMWbEro35uzsXFze+a53hW7fq5cea4CQINkS0dz3g3uTDN/zvt+PGnpzPgzVENVsY3hKjIG6O8I7YyHZAsQWRcnJkycC0pRxEvvsM8+EEieDgSfnmZ1zwuqEJ+AbYjjUrKAcd5KCxB5/7NGsR46F1xlrQTx6Y36lbcAw14WA7u49iS73IYRJVoTBK9+4++vlyqvelBnIuryvqWkg6eMfuzVQ+GiSsetjEFBXWxbWvvXtb6Vw7w0jbN+xMy2szDwdBhCDvMF7hFNza5jbbWmQdSyVcNU/+AO5Th83I1FmHo2h2uO4bFlwyN//w9+V5559NoxYPQDppOnRn/5XZpvolh51p9fh5rZXXkkESnUMUDd1yf33/SAOR1bHoezhRCOHSY3CeFsgs34ewZiGgPDwQ3Hnpm6UJ4D6W+5ELpdcckn59B//SUzQGClve8awPjUhITNsOxj8cCT2FHkPMSRmBNDGId7DXunB3EuEMG6+zgyOoMy/R8kqjTKYVCqMyIIfbLXr5kkVRnaYMiMKJuEKGTZpdYNOSkMFOYXG67UxCNDJIC8T8I7Xk08+mQcNt9zy0Yx3pzXYnUvcDJHK8rZ1FDJSFMXh2x1g8V8xckPE9omM45lxSrwgTon3xnMAX/nHL0XcPp/yEVyTMs2vIsQHxpNDcyOXMe08KY/heVdRpEFDRX75NclWfWPM6HmqX2NnunTU3WEXxWfNxBjYw4u8oW3evDlvMGLgVQExp7zis95gEESTrlLpKKkR0Iw4Uifw0iDFBXEe2BXnB1/58hfLfQFV4SP0/I4Alc0yBKF9Vk0qnjydoo7Qj7Kg7neyQWZn55K8EaPq5HEGY2jletgv160PURKNKek5QgDT1vDTkVJ1SezGh2MwVlbSOsO7LE5bxbbb1s7/Cc9rhDP+QMTogbgjBDWuqw6dJkEZiMsIsomtsocjGEMzDxSCkpAhl+bxGQesHt3RV43BKObT10mxGy5Vqq1u1Nb61HPXDjXfa0JgtHUy7YQXlaY85+SHME5eu7p25uMzTz31VFWbh7JLly7L9Cfu1AXIEElKaeoJnhHjFIcQa3mY6vDhalusmqzXEg4ITkay4yQ0r1oX4Tqmr0PG/UPhIBXirPq6LGAdcwog4+tQorw21gDRWWrSSRxRxC4KqWU1FWnKwp7hYRzP9LMqb3l40fO9rjv5BTtEOmly3NKOOXriAgNAkP72A5XXqnLbnSFKCjtrgj1SdJR+tjUEL0wr26LQwhMM5iaNp03xhXnJDak1kRorRIQtRI12sN/GGMC5WZ62hCV1pLRmYqdBYGVBHrTrs+FwNrhkyZIiBtetez7Hha5peWcCR+KMXklbN7HrpUlHNRq8m8sxmHenvPgHnKGEPL57aIuheJrX7Ud8hxY1CJ7weI/GKLKT+5hD8VDHudoYEuR5dTUv+gw+hMxSOEbHpfSaBYWCYsXzwTzLKzW8xLqXBr621/bs+lXXqkKqqgirjFPHMIjzbk2Cjt0oa3Pl7rJSu+YXclRniY35mB3DcxqjQIe7x4SGUrpAgDGj2xgDiB0dGcDnGuLSmolzN7dyVcJJbFOOUqMLEZMLHfNQqgoRR9lVcUUxRrVHgCD9VIk8OGtWBXcVpngW24xKHmtBHwXENAU9Pea7OQcD+rjBOjKPtMxQ1veS3WqnjDbAmBAQP5lDQygnMeII9LywNAHcCgcxSnqB86sty3gEM5fFpR9sTRl9bav9bk4Zhtf91tXVlcZRYfqOdBkIu4cr8xplzc8hPkOnxknmlrUcnZFZP/N41TdOsvOoP6/ZDvsNFxDcApRgVd43KaPI1+LLRoWAfuMR+VmGMIb1eYpQIEwIzTWCIUgFlM+eHfJd05/xkaHP5kScjA0JDAdZ1uQQ8c27eeIc48mGG8iFz6xnXGXIXGLMn3MaQAxaSDMhQyBAwrpJqanUkBPFhAB4URrh1bHumnkYsBbANWOkKAoKBYwv3dXzZs0Qc+nH0wyKyd1j1JAywziq14RLFjnR39MmGgPZf5iDc16vjQmBulNV5lbfag9TxMuzQ3I565tc04dQ3gmsUU46ZKTquLoqcOrfIMwcVaFVbYyMZywGB3oGpzwvmhdiIIGBZQdKG2OuunmMx/9R0sc4ziHL67VzGmB0Z3AjSG0AvwmF0Q18GSMFD4F89nJU7h05EdTL94rxqxkgy9x1o7BW9zGmntc13/WvZDi7R6jHM2o9R/0+ev66X/3+vxpAx3qiehBojW7gW0OYtWsD1Eroy4iuv3ouytXN77VxCW0uCOFhite/1f3P9T4aDb9K/1/JAOda6PWuvZ61Rwv2emNffd1cp09X3MA4/xft9YPj/2K1/4dz/jcJZK376pXBRQAAAABJRU5ErkJggg==" alt="GlitchRIP application icon" width="40" height="40">
+            <button class="btn" id="helpMenuBtn" type="button" aria-haspopup="dialog" aria-controls="helpDialog" aria-expanded="false">Help</button>
+          </div>
+          <small class="settings-copyright"><span>© SPM 2026</span><span>v3.3.1</span></small>
+        </div>
+        <dialog id="helpDialog" aria-labelledby="helpDialogTitle">
+          <div class="help-dialog-header">
+            <h2 id="helpDialogTitle">GLITCHRIP USER GUIDE</h2>
+            <button class="btn" id="helpCloseBtn" type="button" aria-label="Close user guide">Close</button>
+          </div>
+          <pre id="helpReadme">GLITCHRIP
+USER GUIDE
+================================================================
+
+GlitchRIP is a raster image editor for glitch styling images; use a
+full suite of glitch effects tools to modify your image into whole
+new works of art!  Export images and even short video clips!
+
+
+THE INTERFACE
+----------------------------------------------------------------
+Sidebar
+  Load an image, choose effects, and adjust how they look here. Click
+  a section heading to expand or collapse it. The checkbox in an
+  effect heading turns that effect on or off. Effect Mix, where
+  available, blends the effect with the image entering its stage:
+  0% is off; 100% is the full effect.
+
+Source &amp; Master Override
+  Upload an image with Upload Image (or Select Image on the empty
+  canvas). Reset Studio restores the effect settings. Individual
+  Tool Masks are the default. Globalize All ignores individual color
+  selections. Enforce Master Color applies the chosen color and
+  tolerance to supported color-targeted tools.
+
+Effect Order
+  Effects are processed in sequence, so changing their order can
+  completely change the result. Move effects up or down, or shuffle
+  the order. Later effects process the results of earlier ones. Text,
+  crop, and double exposure are separate operations.
+
+Presets &amp; Randomize
+  Presets save the effect recipe, not your image. Custom presets are
+  stored locally with the app, so you can reopen them without keeping a
+  separate copy of the source image. Load a built-in look, or choose
+  Randomize Look for a seeded combination. Enter a name and Save
+  Current as Preset to store a custom look locally. Load or
+  Delete a selected custom preset. Export downloads the selected
+  preset; Export All downloads your saved presets; Import reads preset
+  JSON files, including legacy formats. Unknown or invalid settings
+  in old files are ignored safely.
+
+Canvas and top bar
+  The canvas shows the current result. The arrow button at the top
+  left collapses or reopens the tools sidebar. The hamburger button
+  opens Settings. Inside settings Image Details shows the export filename 
+  prefix, preview quality, original file size, estimated PNG and video 
+  export sizes, image dimensions, and original filename. Estimates are
+  approximate and actual file sizes may vary. Inside the settings you can
+  also choose a UI theme or open this Help guide. 
+  Available UI themes are Basic (monochrome), Amber, Lime, Rust, Aqua, 
+  RGB, and CMYK. Themes change the app's interface colors, not the 
+  image effect settings.
+
+  Undo and Redo step through recent changes. They also support
+  Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z; Ctrl/Cmd+Y redoes. The shuffle
+  icon beside Redo runs the same Randomize Look action as the
+  sidebar button. The download icon beside it quickly exports a PNG using the same
+  settings as the PNG export button. The GR icon at the far right
+  opens Export Options, where you can set a filename, export the
+  current settings as a named preset, preview the image, and view its
+  dimensions, original file size, and estimated PNG/video export sizes.
+  The image and video controls stay in sync with the sidebar.
+
+  Original temporarily shows the unedited source while held (or
+  while you hold O). Fit and 1:1 change the canvas view, not the
+  exported image; the percentage beside them shows the current zoom.
+  Preview Quality (Fast, Balanced, or Full) trades preview speed for
+  detail; exports always render at full quality.
+
+  The filename field sets the prefix used for exported files; a
+  timestamp and file extension are added. The seed field makes
+  seeded effects repeatable; use the rotate button beside it to
+  choose a new seed.
+
+
+EFFECT GUIDE
+----------------------------------------------------------------
+Pixel Sort &amp; Stack FX
+  Stretches selected pixels into colorful streaks. Choose the sort
+  direction and key (brightness, hue, saturation, or RGB), then tune
+  threshold, max streak length, angle, max brightness, and reverse
+  order. Optional Color Range targeting uses a sampled or chosen
+  color and tolerance.
+
+Chromatic Aberration FX
+  Adds colored fringes and misaligned edges, like a lens or print
+  that separates colors. Set the overall amount and angle, or position
+  red, green, and blue independently. Optional Color Range targeting
+  limits the channel shift.
+
+Pixel Scatter FX
+  Scatters pixels away from their original positions. Scatter
+  controls the amount and Radius sets maximum displacement. Optional
+  Color Range targeting limits which pixels move.
+
+Film Grain FX
+  Adds film-like grain or colored noise in monochrome, per-channel,
+  pink/film, blue/fine, or coarse styles. Grain Amount sets strength.
+  Vignette Mask confines grain to the edges; Falloff adjusts how
+  strongly it is masked.
+
+Slice &amp; Tear FX
+  Shifts horizontal strips to create a torn, dragged, or corrupted-
+  video look. Count, angle, maximum slice height, maximum shift, and
+  Tear RGB Split control the breakup.
+
+Block Datamosh FX
+  Breaks the image into chunky blocks and pushes, smears, or recolors
+  some of them. Choose Mixed, Displace, Smear, Color Crush, or Color
+  Drop (grayscale blocks); Block Size, Corrupted Blocks, and Max
+  Displacement control the pattern.
+
+Interlace Blur FX
+  Mimics video fields that don't line up, with jittering or unevenly
+  bright horizontal rows. Field Offset separates fields; Row Jitter
+  varies the lines; Odd Field Dimming darkens alternating fields.
+
+Warp Distortion FX
+  Bends the image into waves, bands, or ripples. Choose Sine, Stepped
+  Bands, or Radial Ripple; Amplitude, Wavelength, Angle, and
+  Turbulence control the distortion. Radial Ripple also uses Center X
+  and Center Y.
+
+Bokeh Blur FX
+  Turns bright spots into soft circles or other shapes, like out-of-
+  focus lights. Choose circle, square, heart, triangle, or star
+  apertures. Blur Radius sets disc size; Highlight Threshold and Gain
+  control which highlights bloom; Edge Ring adds a bright rim; and
+  Chromatic Fringing separates colors at the edges. Random rotation
+  is on by default for asymmetric shapes. Scatter is on by default
+  with a 30 px spread. Default Effect Mix is 60%.
+
+Bit Breaker FX
+  Scrambles image data by flipping bits, shifting color channels, or
+  offsetting pixel rows. Select one operation; only its settings are
+  shown. Bit-Plane mode swaps a selected bit with the most
+  significant bit or inverts it. Byte Order swaps or rotates
+  channels, or quantizes to RGB565. Coordinate Logic applies XOR,
+  AND, or OR with a threshold. Buffer Stride Misalignment shears
+  pixel addressing by its offset.
+
+Analog Anomalies FX
+  Adds old-screen and analog-signal flaws such as wobbly scanlines,
+  sync jumps, or a CRT shadow pattern. Choose Rutt-Etra scanline
+  displacement, Sync-Pulse Jitter, or CRT Shadow Mask/Bloom. Artifact
+  Strength controls intensity; Signal Frequency changes line/detail
+  density; Sync Jitter varies signal instability.
+
+JPEG Corruption FX
+  Makes the image look like a low-quality JPEG, with blocky
+  compression damage. Lower Quality is rougher; Corrupted Blocks
+  controls how much of the image is damaged.
+
+Ghost Trails FX
+  Leaves offset copies behind the image, like motion trails or a
+  glowing afterimage. Echoes, Spacing, Angle, and Fade set the trail
+  geometry; Trail Style chooses Lighten, Glow, or Motion Blur.
+
+Edge Glow FX
+  Finds object outlines and makes them glow; Edges Only shows just
+  the outlines on black. Strength, Edge Threshold, Glow Radius, and
+  Edge Color tune the result.
+
+Texture Overlay FX
+  Adds generated patterns over the image, from noisy or cracked
+  textures to grids, scratches, and halftone dots. Patterns include
+  fractals, value/gradient noise, Voronoi cells and cracks, moire,
+  Truchet, weave, brick, and a regular hexagonal lattice. Blend Mode
+  offers Screen, Multiply, Overlay, Color Dodge, Color Burn,
+  Difference, and Soft Light. Texture Scale changes pattern size;
+  Effect Strength changes how strongly it shows.
+
+Recursive Dream FX
+  Feeds smaller or altered copies of the picture back into itself
+  for a repeating, tunnel-like or dreamlike effect. Dream Behaviour
+  chooses feature-dream or echo/feedback style. Intensity, Feature
+  Detail Scale, Recursive Passes, and Inward Zoom control its buildup.
+
+Pixelator &amp; Palettizer FX
+  Makes the image look like low-resolution pixel art with a limited
+  set of colors, such as a retro game palette. Choose a retro, game,
+  ink, theme, or grayscale palette; custom sampled colors or six
+  custom swatches are available where supported. Pixel Block Size
+  sets pixelation; Palette Colors applies to sampled-color mode;
+  Pixelator Strength blends the conversion.
+
+Dither &amp; Halftone FX
+  Recreates printed shading with dots or patterns instead of smooth
+  tones. Choose Floyd-Steinberg, Atkinson, Bayer 4x4/8x8/16x16, or
+  Halftone Dots. Levels per Channel, Cell Size, Single-Ink Mode, and
+  Ink Color tune the pattern. Ignore Near-Black protects dark pixels;
+  Black Tolerance sets the cutoff.
+
+Print Error FX
+  Makes a color print look misregistered or uneven, with shifted ink
+  plates, spreading dots, or faded patches. Adjust channel offsets,
+  aberration, plate misregistration/rotation/scale, dot gain,
+  starvation streaks, halftone amount/rotation/dot size, Paper Tone,
+  and the stencil effect feature.
+
+CRT Scanlines FX
+  Adds the dark horizontal lines of an old television or CRT monitor.
+  Intensity, Angle, Line Spacing, and Line Thickness control their
+  appearance.
+
+VHS Tape Damage FX
+  Mimics worn videotape with tracking wobble, missing signal, color
+  loss, and noisy bands. Rot/Tracking Damage, Warp Distortion, Signal
+  Dropout, Dropout Bar Color, Color Loss, and Damage Bands/Density
+  shape the damage.
+
+Vignette FX
+  Darkens or colors the edges to draw attention to a chosen part of
+  the image, or uses a stencil mask. Amount, Size, Softness,
+  Roundness, Center X/Y, and Vignette Color tune the falloff.
+  Top-Layer Stencil uses Mask Color, Tolerance, and Edge Softness;
+  Keep Original Pixels preserves source detail in the mask.
+
+Double Exposure
+  Combines a second image with the main one for a layered or
+  double-exposed photograph. Load another image, choose a blend mode,
+  and set Exposure Opacity. Expand Glitch FX on Secondary Image to
+  selectively apply chosen effects to it before blending.
+
+Image Inversions
+  Reverses the colors in the whole picture or only in selected color
+  ranges. Target up to five colors, enable the desired swatches, and
+  adjust Color Tolerance.
+
+Text Overlay
+  Adds titles or captions on top of the image; text can also be sent
+  through selected glitch effects. Set multiline text, font, color,
+  size, X/Y position, and left/center/right justification. Glitch FX
+  on Text selectively applies chosen effects to the text.
+
+Crop
+  Reframes the picture to a useful shape, or rotates and flips it.
+  Choose an aspect preset or Free, trim each edge, and rotate or flip
+  the image. Reset Crop restores the crop controls.
+
+
+EXPORT
+----------------------------------------------------------------
+Export IMG
+  Save the current result as a PNG or JPG image. The quick export icon
+  in the top bar saves PNG. PNG is lossless. JPG is smaller but
+  compressed; JPG Quality controls its compression quality.
+  Export Scale offers 50%, 100% of the working image, 200%, or 250%
+  (up to 8000 px). Output dimensions are capped at 8000 px on the
+  longest side. Export uses the current effect result and filename
+  prefix.
+
+Export VID
+  Record a short looping animation of the current image and effect
+  setup with Record Glitch Animation. Animation Length is 1-12
+  seconds (default 5); Frame Rate is 6-24
+  fps (default 12). Video dimensions are reduced to fit within 1080
+  px on the longest side.
+  Video Format offers WebM (VP9/VP8), MP4 (H.264), and MOV (H.264).
+  Animated Glitch Density chooses a new random seed every frame,
+  every four frames, or never (steady seed). Engage Full Distortion
+  Flux animates supported effect controls through a smooth loop.
+  Loop Start Offset sets how much of those controls is active at the
+  loop boundary: 0% minimizes their effect; higher values retain
+  more. The video uses the same filename prefix and timestamp
+  convention.
+
+
+DEPENDENCIES
+----------------------------------------------------------------
+Large images are reduced to a maximum working dimension of 3200 px.
+If the app cannot decode HEIC/HEIF natively, GlitchRip fetches a
+pinned version of its client-side converter from jsDelivr.
+Conversion runs on your device; the image itself is not uploaded.
+An internet connection is required to fetch the converter. TIFF
+still requires built-in image-decoding support; otherwise, convert it to PNG
+or JPEG. The upstream heic2any package is MIT-licensed and based on
+libheif (LGPL-3.0).
+
+
+
+© SPM 2026    v3.3.1
+</pre>
+        </dialog>
         <button class="btn" id="undoBtn" title="Undo (Ctrl+Z)" disabled>↶</button>
         <button class="btn" id="redoBtn" title="Redo (Ctrl+Shift+Z)" disabled>↷</button>
+        <button class="btn topbar-icon-btn" id="quickRandomizeBtn" type="button" aria-label="Randomize look" title="Randomize look">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+        </button>
+        <button class="btn topbar-icon-btn" id="quickExportPngBtn" type="button" aria-label="Quick export PNG" title="Quick export PNG">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v4h16v-4"/></svg>
+        </button>
       </div>
       <div class="status-info" id="resolutionDisplay">NO IMAGE LOADED</div>
       <div class="tb-group">
@@ -1688,15 +2098,102 @@
         <button class="btn" id="fitBtn">Fit</button><button class="btn" id="zoom1Btn">1:1</button><span id="zoomLabel">100%</span>
         <input type="number" id="seedInput" value="1337" min="0" max="999999" title="Glitch seed">
         <button class="btn" id="reseedBtn" title="Randomize glitch seed">↻</button>
+        <button class="btn topbar-icon-btn" id="quickExportMenuBtn" type="button" aria-label="Open export options" aria-haspopup="dialog" aria-controls="quickExportDialog" aria-expanded="false" title="Export options">
+          <img class="topbar-app-icon" id="topbarAppIcon" alt="" aria-hidden="true" width="24" height="24">
+        </button>
       </div>
     <div id="progressBar"><i></i></div>
     </header>
 
+    <dialog id="quickExportDialog" aria-labelledby="quickExportTitle">
+      <div class="quick-export-header">
+        <h2 id="quickExportTitle">EXPORT OPTIONS</h2>
+        <button class="btn" id="quickExportCloseBtn" type="button" aria-label="Close export options">Close</button>
+      </div>
+      <div class="quick-export-content">
+        <label class="quick-export-field" for="quickExportFilename">File name
+          <input type="text" id="quickExportFilename" maxlength="64" placeholder="Filename">
+        </label>
+        <div class="quick-export-preset-row">
+          <label class="quick-export-field" for="quickPresetName">Preset name
+            <input type="text" id="quickPresetName" maxlength="60" placeholder="Name for exported preset">
+          </label>
+          <button class="btn" id="quickPresetExportBtn" type="button" disabled>Export Preset</button>
+        </div>
+        <div class="quick-export-summary" aria-label="Image and export estimates">
+          <div class="quick-export-summary-item"><span class="quick-export-summary-label">Image dimensions</span><strong class="quick-export-summary-value" id="quickImageDimensions">Not loaded</strong></div>
+          <div class="quick-export-summary-item"><span class="quick-export-summary-label">Original file size</span><strong class="quick-export-summary-value" id="quickOriginalFileSize">Not loaded</strong></div>
+          <div class="quick-export-summary-item"><span class="quick-export-summary-label">Estimated PNG export</span><strong class="quick-export-summary-value" id="quickPngEstimate" title="Estimated from a 1024-pixel sample; actual PNG size may vary.">Not loaded</strong></div>
+          <div class="quick-export-summary-item"><span class="quick-export-summary-label">Estimated video export</span><strong class="quick-export-summary-value" id="quickVideoEstimate">—</strong></div>
+        </div>
+        <div class="quick-export-columns">
+          <section class="quick-export-section" aria-labelledby="quickImageExportTitle">
+            <h3 id="quickImageExportTitle">Image export</h3>
+            <div class="quick-export-buttons">
+              <button class="btn btn-primary btn-theme-action" id="quickPngBtn" type="button">PNG</button>
+              <button class="btn btn-primary btn-theme-action" id="quickJpgBtn" type="button">JPG</button>
+            </div>
+            <label class="quick-export-field" for="quickExportScale">Export scale
+              <select id="quickExportScale">
+                <option value="0.5">50%</option>
+                <option value="1">100% (source size)</option>
+                <option value="2">200%</option>
+                <option value="2.5">250% (max 8000px)</option>
+              </select>
+            </label>
+            <label class="quick-export-slider" for="quickExportQuality">
+              <span>JPG quality <output id="quickExportQualityVal">92%</output></span>
+              <input type="range" id="quickExportQuality" min="50" max="100" value="92">
+            </label>
+            <div class="quick-export-preview-frame">
+              <canvas id="quickExportPreview" class="hidden" role="img" aria-label="Preview of the current image"></canvas>
+              <span class="quick-export-preview-empty" id="quickExportPreviewEmpty">Load an image to preview</span>
+            </div>
+          </section>
+          <section class="quick-export-section" aria-labelledby="quickVideoExportTitle">
+            <h3 id="quickVideoExportTitle">Video export</h3>
+            <label class="quick-export-slider" for="quickAnimDuration">
+              <span>Animation length <output id="quickAnimDurationVal">5s</output></span>
+              <input type="range" id="quickAnimDuration" min="1" max="12" value="5">
+            </label>
+            <label class="quick-export-slider" for="quickAnimFps">
+              <span>Frame rate <output id="quickAnimFpsVal">12 fps</output></span>
+              <input type="range" id="quickAnimFps" min="6" max="24" value="12">
+            </label>
+            <label class="quick-export-field" for="quickAnimFormat">Video format
+              <select id="quickAnimFormat">
+                <option value="mp4">MP4 (H.264)</option>
+                <option value="mov">MOV (H.264, QuickTime)</option>
+                <option value="webm">WebM (VP9 / VP8)</option>
+              </select>
+            </label>
+            <label class="quick-export-field" for="quickAnimSeedMode">Animated glitch density
+              <select id="quickAnimSeedMode">
+                <option value="frame">Re-roll every frame</option>
+                <option value="four">Re-roll every 4 frames (stutter)</option>
+                <option value="hold">Never (smooth)</option>
+              </select>
+            </label>
+            <label class="quick-export-checkbox" for="quickAnimMotion">
+              <span>Engage Full Distortion Flux</span>
+              <input type="checkbox" id="quickAnimMotion" checked>
+            </label>
+            <label class="quick-export-slider" for="quickAnimStart">
+              <span>Loop start offset <output id="quickAnimStartVal">0%</output></span>
+              <input type="range" id="quickAnimStart" min="0" max="50" value="0">
+            </label>
+            <button class="btn btn-primary btn-theme-action" id="quickRecordVideoBtn" type="button">Record Glitch Animation</button>
+          </section>
+        </div>
+      </div>
+    </dialog>
+
     <div id="canvas-container">
       <div id="empty-state">
-        <h2>GLITCH<span style="color: #808080; -webkit-text-fill-color: #fff700; background: none;">RIP</span> STUDIO</h2>
-        <p>Upload an image to start corrupting pixels</p>
-        <button class="btn btn-primary" onclick="document.getElementById('baseImageInput').click()">Select Image</button>
+        <img id="emptyStateAppIcon" class="empty-state-app-icon" alt="" aria-hidden="true" width="58" height="58">
+        <h2><span class="brand-glitch"><span class="brand-color-1">G</span><span class="brand-color-2">L</span><span class="brand-color-3">I</span><span class="brand-color-1">T</span><span class="brand-color-2">C</span><span class="brand-color-3">H</span></span><span class="brand-rip"><span class="brand-r">R</span><span class="brand-i">I</span><span class="brand-p">P</span></span> STUDIO</h2>
+        <p>Upload an image to start</p>
+        <button class="btn btn-primary btn-theme-action btn-theme-highlight" onclick="document.getElementById('baseImageInput').click()">Select Image</button>
       </div>
       <canvas id="mainCanvas" class="hidden"></canvas>
       <div id="cropOverlay" class="hidden"><div class="cbox"><i class="h" data-h="nw"></i><i class="h" data-h="n"></i><i class="h" data-h="ne"></i><i class="h" data-h="e"></i><i class="h" data-h="se"></i><i class="h" data-h="s"></i><i class="h" data-h="sw"></i><i class="h" data-h="w"></i></div></div>
@@ -1836,16 +2333,34 @@
         } else if (pattern === 'moire') {
           value = (Math.sin(gx * 2.1 + gy * 0.35) * Math.sin(gy * 2.1 - gx * 0.35) + 1) / 2;
         } else if (pattern === 'truchet') {
-          const tx = gx % 1, ty = gy % 1, flip = hash(Math.floor(gx), Math.floor(gy)) > 0.5;
-          const d = flip ? Math.abs(Math.hypot(tx, ty) - 0.72) : Math.abs(Math.hypot(1 - tx, ty) - 0.72);
-          value = d < 0.09 ? 0.95 : 0.12;
+          const tileScale = zoom * 5 / Math.max(fieldWidth, fieldHeight);
+          const tileX = x * tileScale, tileY = y * tileScale;
+          const cellX = Math.floor(tileX), cellY = Math.floor(tileY);
+          const tx = tileX - cellX, ty = tileY - cellY;
+          const flip = hash(cellX, cellY) > 0.5;
+          const firstArc = flip ? Math.hypot(1 - tx, ty) : Math.hypot(tx, ty);
+          const secondArc = flip ? Math.hypot(tx, 1 - ty) : Math.hypot(1 - tx, 1 - ty);
+          const distance = Math.min(Math.abs(firstArc - 0.5), Math.abs(secondArc - 0.5));
+          const antialias = Math.max(0.015, tileScale * 0.75);
+          const stroke = 1 - smooth(Math.max(0, Math.min(1, (distance - 0.035) / antialias)));
+          value = 0.12 + stroke * 0.83;
         } else if (pattern === 'weave') {
           const u = gx * 2, v = gy * 2, horizontal = Math.abs(Math.sin(v * Math.PI)) < 0.18;
           const vertical = Math.abs(Math.sin(u * Math.PI)) < 0.18;
           value = horizontal || vertical ? ((Math.floor(u) + Math.floor(v)) % 2 ? 0.78 : 0.18) : 0.5;
         } else if (pattern === 'brick') {
-          const row = Math.floor(gy), bx = gx + (row % 2) * 0.5;
-          value = Math.min(Math.abs((bx % 1) - 0.5), Math.abs((gy % 1) - 0.5)) < 0.035 ? 0.08 : 0.78;
+          const brickHeight = Math.max(fieldWidth, fieldHeight) / (zoom * 5);
+          const brickWidth = brickHeight * 2;
+          const brickY = y / brickHeight + 0.5;
+          const row = Math.floor(brickY);
+          const brickX = x / brickWidth + 0.25 + (row % 2) * 0.5;
+          const brickYFraction = brickY - row;
+          const seamX = Math.min(brickX % 1, 1 - (brickX % 1)) * brickWidth;
+          const seamY = Math.min(brickYFraction, 1 - brickYFraction) * brickHeight;
+          const seamDistance = Math.min(seamX, seamY);
+          const seamWidth = Math.max(0.4, brickHeight * 0.035);
+          const mortar = 1 - smooth(Math.max(0, Math.min(1, (seamDistance - seamWidth) / 0.75)));
+          value = 0.78 - mortar * 0.7;
         } else if (pattern === 'halftone') {
           const d = Math.hypot((gx % 1) - 0.5, (gy % 1) - 0.5);
           value = d < 0.15 + valueNoise(gx * 0.3, gy * 0.3) * 0.25 ? 0.9 : 0.12;
@@ -1950,7 +2465,13 @@
 
   // Sidebar Toggle
   document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
-    document.getElementById('sidebar').classList.toggle('collapsed');
+    const sidebar = document.getElementById('sidebar');
+    const button = document.getElementById('toggleSidebarBtn');
+    const expanded = sidebar.classList.toggle('collapsed') === false;
+    button.textContent = expanded ? '←' : '→';
+    button.setAttribute('aria-expanded', String(expanded));
+    button.setAttribute('aria-label', expanded ? 'Collapse tools panel' : 'Expand tools panel');
+    button.title = expanded ? 'Collapse tools panel' : 'Expand tools panel';
   });
 
   // Master Override Select Changing
@@ -2172,13 +2693,265 @@
 
   // ===== Source pipeline: orient -> crop -> preview / full =====
   const $ = id => document.getElementById(id);
+  $('topbarAppIcon').src = $('settingsAppIcon').src;
+  $('emptyStateAppIcon').src = $('settingsAppIcon').src;
+  const quickExportDialog = $('quickExportDialog');
+  const quickExportMenuBtn = $('quickExportMenuBtn');
+  const quickExportPreview = $('quickExportPreview');
+  const quickExportPreviewCtx = quickExportPreview.getContext('2d');
+  const quickExportControlPairs = [
+    ['exportSuffix', 'quickExportFilename'],
+    ['exportScale', 'quickExportScale'],
+    ['exportQuality', 'quickExportQuality'],
+    ['animDuration', 'quickAnimDuration'],
+    ['animFps', 'quickAnimFps'],
+    ['animFormat', 'quickAnimFormat'],
+    ['animSeedMode', 'quickAnimSeedMode'],
+    ['animMotion', 'quickAnimMotion'],
+    ['animStart', 'quickAnimStart']
+  ];
+  function copyQuickExportControl(source, target) {
+    if (source.type === 'checkbox') target.checked = source.checked;
+    else target.value = source.value;
+  }
+  function updateQuickExportLabels() {
+    $('quickExportQualityVal').textContent = $('quickExportQuality').value + '%';
+    $('quickAnimDurationVal').textContent = $('quickAnimDuration').value + 's';
+    $('quickAnimFpsVal').textContent = $('quickAnimFps').value + ' fps';
+    $('quickAnimStartVal').textContent = $('quickAnimStart').value + '%';
+    $('quickPresetExportBtn').disabled = !$('quickPresetName').value.trim();
+  }
+  function updateQuickExportPreview() {
+    if (!quickExportDialog.open) return;
+    const empty = $('quickExportPreviewEmpty');
+    if (!state.baseImg || !canvas.width || !canvas.height) {
+      quickExportPreview.classList.add('hidden');
+      empty.classList.remove('hidden');
+      return;
+    }
+    const scale = Math.min(1, 320 / canvas.width, 124 / canvas.height);
+    quickExportPreview.width = Math.max(1, Math.round(canvas.width * scale));
+    quickExportPreview.height = Math.max(1, Math.round(canvas.height * scale));
+    quickExportPreviewCtx.clearRect(0, 0, quickExportPreview.width, quickExportPreview.height);
+    quickExportPreviewCtx.drawImage(canvas, 0, 0, quickExportPreview.width, quickExportPreview.height);
+    quickExportPreview.classList.remove('hidden');
+    empty.classList.add('hidden');
+  }
+  function syncQuickExportDetails() {
+    [
+      ['menuImageDimensions', 'quickImageDimensions'],
+      ['menuOriginalFileSize', 'quickOriginalFileSize'],
+      ['menuPngEstimate', 'quickPngEstimate'],
+      ['menuVideoEstimate', 'quickVideoEstimate']
+    ].forEach(([sourceId, targetId]) => {
+      $(targetId).textContent = $(sourceId).textContent;
+      $(targetId).title = $(sourceId).title;
+    });
+  }
+  function syncQuickExportMenu() {
+    quickExportControlPairs.forEach(([sourceId, targetId]) => copyQuickExportControl($(sourceId), $(targetId)));
+    updateQuickExportLabels();
+  }
+  $('quickPresetName').addEventListener('input', updateQuickExportLabels);
+  function bindQuickExportControl(sourceId, targetId) {
+    const source = $(sourceId), target = $(targetId);
+    ['input', 'change'].forEach(eventName => {
+      source.addEventListener(eventName, () => {
+        copyQuickExportControl(source, target);
+        updateQuickExportLabels();
+      });
+      target.addEventListener(eventName, () => {
+        copyQuickExportControl(target, source);
+        source.dispatchEvent(new Event(eventName, { bubbles: true }));
+        updateQuickExportLabels();
+      });
+    });
+  }
+  quickExportControlPairs.forEach(([sourceId, targetId]) => bindQuickExportControl(sourceId, targetId));
+  function closeQuickExportMenu() {
+    if (quickExportDialog.open) quickExportDialog.close();
+    quickExportMenuBtn.setAttribute('aria-expanded', 'false');
+    quickExportMenuBtn.focus();
+  }
+  quickExportMenuBtn.addEventListener('click', () => {
+    syncQuickExportMenu();
+    quickExportMenuBtn.setAttribute('aria-expanded', 'true');
+    quickExportDialog.showModal();
+    updateQuickExportPreview();
+    updateSettingsMenu();
+    void updatePngEstimate();
+  });
+  $('quickExportCloseBtn').addEventListener('click', closeQuickExportMenu);
+  quickExportDialog.addEventListener('close', () => {
+    quickExportMenuBtn.setAttribute('aria-expanded', 'false');
+    quickExportMenuBtn.focus();
+  });
+  quickExportDialog.addEventListener('click', event => {
+    if (event.target === quickExportDialog) closeQuickExportMenu();
+  });
+  [
+    ['quickPngBtn', 'exportPngBtn'],
+    ['quickJpgBtn', 'exportJpgBtn'],
+    ['quickRecordVideoBtn', 'webmBtn']
+  ].forEach(([quickId, sourceId]) => {
+    $(quickId).addEventListener('click', () => {
+      closeQuickExportMenu();
+      $(sourceId).click();
+    });
+  });
   Object.assign(state, { order: ['sort','chroma','random','grain','slice','block','interlace','wave','bokeh','bitbreaker','analog','jpeg','ghost','edge','texture','dream','retro','dither','print','scan','vhs','vignette'],
     transform: { rot: 0, fx: false, fy: false }, srcVer: 0, previewQ: 'full', cropEditing: false, showOrig: false, suspend: false, justPanned: false });
   const PREVIEW = { fast: 900, balanced: 1400, full: 99999 };
+  const VIDEO_BITRATE = 8_000_000;
   const orientCanvas = document.createElement('canvas');
   const scaledCv = document.createElement('canvas'), scaledCx = scaledCv.getContext('2d', { willReadFrequently: true });
   let scaledKey = '', fitK = 1;
   const zoom = { z: 1, x: 0, y: 0 };
+  const settingsMenu = $('settingsMenu');
+  const settingsMenuBtn = $('settingsMenuBtn');
+  let pngEstimateKey = '';
+  let pngEstimateRunning = false;
+  let pngEstimatePending = false;
+  function formatFileSize(bytes) {
+    const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+    let size = bytes, unit = 0;
+    while (size >= 1024 && unit < units.length - 1) { size /= 1024; unit++; }
+    return `${size.toFixed(unit ? 1 : 0)} ${units[unit]}`;
+  }
+  function pngEstimateStateKey() {
+    return JSON.stringify([state.srcVer, srcCanvas.width, srcCanvas.height, $('exportScale').value, getSettings(true)]);
+  }
+  function updateSettingsMenu() {
+    $('menuExportFilename').textContent = $('exportSuffix').value.trim() || '—';
+    $('menuPreviewQuality').textContent = $('previewQ').selectedOptions[0]?.textContent.replace(/^Preview:\s*/, '') || 'Full';
+    $('menuOriginalFileSize').textContent = state.baseFile ? formatFileSize(state.baseFile.size) : 'Not loaded';
+    $('menuImageDimensions').textContent = state.baseImg ? `${srcCanvas.width} × ${srcCanvas.height} px` : 'Not loaded';
+    const fps = parseInt($('animFps').value, 10);
+    const frames = Math.min(288, Math.round(parseInt($('animDuration').value, 10) * fps));
+    const seconds = frames / fps;
+    $('menuVideoEstimate').textContent = formatFileSize(VIDEO_BITRATE * seconds / 8);
+    const videoFormat = $('animFormat').selectedOptions[0]?.textContent || 'selected video format';
+    $('menuVideoEstimate').title = `Approximate ${videoFormat} size for ${seconds}s at an 8 Mbps target bitrate; actual size may vary.`;
+    $('menuOriginalFilename').textContent = state.baseFile?.name || 'Not loaded';
+    syncQuickExportDetails();
+  }
+  async function updatePngEstimate() {
+    const estimate = $('menuPngEstimate');
+    if (!state.baseImg) {
+      estimate.textContent = 'Not loaded';
+      pngEstimateKey = '';
+      syncQuickExportDetails();
+      return;
+    }
+    if (state.exporting) {
+      estimate.textContent = 'Unavailable during export';
+      syncQuickExportDetails();
+      return;
+    }
+
+    const [targetWidth, targetHeight] = exportDims();
+    const key = pngEstimateStateKey();
+    if (key === pngEstimateKey) return;
+    if (pngEstimateRunning) {
+      pngEstimatePending = true;
+      return;
+    }
+
+    pngEstimateRunning = true;
+    pngEstimatePending = false;
+    pngEstimateKey = key;
+    estimate.textContent = 'Estimating…';
+    estimate.title = 'Estimated from a 1024-pixel sample; actual PNG size may vary.';
+    syncQuickExportDetails();
+    try {
+      const sampleScale = Math.min(1, 1024 / Math.max(targetWidth, targetHeight));
+      const sampleWidth = Math.max(1, Math.round(targetWidth * sampleScale));
+      const sampleHeight = Math.max(1, Math.round(targetHeight * sampleScale));
+      const sampleCanvas = document.createElement('canvas');
+      sampleCanvas.width = sampleWidth;
+      sampleCanvas.height = sampleHeight;
+      await renderCoreAsync(sampleCanvas.getContext('2d'), sampleWidth, sampleHeight, false);
+      const blob = await canvasBlob(sampleCanvas, 'image/png');
+      if (key === pngEstimateStateKey()) {
+        const estimatedBytes = Math.round(blob.size * (targetWidth * targetHeight) / (sampleWidth * sampleHeight));
+        estimate.textContent = formatFileSize(estimatedBytes);
+        syncQuickExportDetails();
+      } else {
+        pngEstimateKey = '';
+        pngEstimatePending = true;
+      }
+    } catch (error) {
+      if (key === pngEstimateStateKey()) {
+        estimate.textContent = 'Estimate unavailable';
+        estimate.title = error instanceof Error ? error.message : String(error);
+        pngEstimateKey = '';
+        syncQuickExportDetails();
+        console.error('Unable to estimate PNG export size:', error);
+      } else {
+        pngEstimateKey = '';
+        pngEstimatePending = true;
+      }
+    } finally {
+      pngEstimateRunning = false;
+      if (pngEstimatePending && (!settingsMenu.hidden || quickExportDialog.open)) {
+        pngEstimatePending = false;
+        void updatePngEstimate();
+      }
+    }
+  }
+  function setSettingsMenuOpen(open) {
+    settingsMenu.hidden = !open;
+    settingsMenuBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      updateSettingsMenu();
+      void updatePngEstimate();
+    }
+  }
+  settingsMenuBtn.addEventListener('click', () => setSettingsMenuOpen(settingsMenu.hidden));
+  $('exportScale').addEventListener('change', () => {
+    if (!settingsMenu.hidden || quickExportDialog.open) void updatePngEstimate();
+  });
+  ['animDuration', 'animFps', 'animFormat'].forEach(id => {
+    $(id).addEventListener('input', updateSettingsMenu);
+    $(id).addEventListener('change', updateSettingsMenu);
+  });
+  const helpDialog = $('helpDialog');
+  function closeHelpDialog() {
+    helpDialog.close();
+    $('helpMenuBtn').setAttribute('aria-expanded', 'false');
+    settingsMenuBtn.focus();
+  }
+  $('helpMenuBtn').addEventListener('click', () => {
+    setSettingsMenuOpen(false);
+    $('helpMenuBtn').setAttribute('aria-expanded', 'true');
+    helpDialog.showModal();
+  });
+  $('helpCloseBtn').addEventListener('click', closeHelpDialog);
+  helpDialog.addEventListener('click', e => {
+    if (e.target === helpDialog) closeHelpDialog();
+  });
+  document.addEventListener('pointerdown', e => {
+    if (!settingsMenu.hidden && !settingsMenu.contains(e.target) && !settingsMenuBtn.contains(e.target)) setSettingsMenuOpen(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (helpDialog.open) {
+        e.preventDefault();
+        closeHelpDialog();
+      } else if (quickExportDialog.open) {
+        e.preventDefault();
+        closeQuickExportMenu();
+      } else if (!settingsMenu.hidden) {
+        setSettingsMenuOpen(false);
+        settingsMenuBtn.focus();
+      }
+    }
+  });
+  $('themeSelect').addEventListener('change', e => {
+    document.body.dataset.theme = e.target.value;
+  });
+  $('exportSuffix').addEventListener('input', updateSettingsMenu);
+  updateSettingsMenu();
 
   function buildOriented() {
     const img = state.baseImg, tr = state.transform, sw = img.naturalWidth, sh = img.naturalHeight, odd = tr.rot % 2;
@@ -2199,6 +2972,7 @@
     srcCtx.drawImage(orientCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
     state.srcVer++;
     $('resolutionDisplay').textContent = `${sw} × ${sh} PX`;
+    updateSettingsMenu();
   }
   function getSourceData(w, h) {
     if (w === srcCanvas.width && h === srcCanvas.height) return srcCtx.getImageData(0, 0, w, h);
@@ -2218,6 +2992,7 @@
     if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
     ctx.drawImage(orientCanvas, 0, 0, pw, ph);
     layoutCropOverlay();
+    updateQuickExportPreview();
   }
   let renderToken = 0;
   const tick = () => new Promise(r => setTimeout(r, 0));
@@ -2274,7 +3049,7 @@ function applyInversionFX(octx, w, h) {
     if (state.cropEditing) { setProgress(null); renderCropEditor(); return; }
     const [pw, ph] = previewSize();
     if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
-    if (state.showOrig) { setProgress(null); ctx.putImageData(getSourceData(pw, ph), 0, 0); return; }
+    if (state.showOrig) { setProgress(null); ctx.putImageData(getSourceData(pw, ph), 0, 0); updateQuickExportPreview(); return; }
     const g = renderCoreGen(ctx, pw, ph, true);
     (async () => {                               // stage-by-stage so the UI stays responsive; a newer render cancels this one
       for (;;) {
@@ -2284,7 +3059,10 @@ function applyInversionFX(octx, w, h) {
         setProgress(r.value);
         await tick();
       }
-      if (tok === renderToken) setProgress(null);
+      if (tok === renderToken) {
+        setProgress(null);
+        updateQuickExportPreview();
+      }
     })();
   }
 
@@ -2330,7 +3108,7 @@ function applyInversionFX(octx, w, h) {
   $('zoom1Btn').addEventListener('click', () => { const r = zoomR(); setZoom(1 / fitK, r.left + r.width / 2, r.top + r.height / 2); });
   window.addEventListener('resize', fitCanvas);
   $('toggleSidebarBtn').addEventListener('click', () => setTimeout(fitCanvas, 280));
-  $('previewQ').addEventListener('change', (e) => { state.previewQ = e.target.value; renderPipeline(); });
+  $('previewQ').addEventListener('change', (e) => { state.previewQ = e.target.value; updateSettingsMenu(); renderPipeline(); });
 
   // ----- crop editor (draggable box) -----
   function resetCropControls() { ['cropL', 'cropT', 'cropR', 'cropB'].forEach(id => $(id).value = 0); $('cropAspect').value = 'free'; }
@@ -3831,38 +4609,6 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
     const url = URL.createObjectURL(blob), a = document.createElement('a');
     a.download = name; a.href = url; a.click(); setTimeout(() => URL.revokeObjectURL(url), 8000);
   }
-  function createPdfBlob(ec) {
-    const w = ec.width;
-    const h = ec.height;
-    const jpegDataUrl = ec.toDataURL('image/jpeg', parseInt($('exportQuality').value, 10) / 100);
-    const base64 = jpegDataUrl.split(',')[1];
-    const raw = atob(base64);
-    const imgBytes = new Uint8Array(raw.length);
-    for (let i = 0; i < raw.length; i++) imgBytes[i] = raw.charCodeAt(i);
-
-    const enc = new TextEncoder();
-    const parts = [];
-    const offsets = [];
-    let byteLen = 0;
-
-    function pushStr(str) { const bytes = enc.encode(str); parts.push(bytes); byteLen += bytes.length; }
-    function pushBytes(bytes) { parts.push(bytes); byteLen += bytes.length; }
-
-    pushStr("%PDF-1.4\n");
-    offsets.push(byteLen); pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
-    offsets.push(byteLen); pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
-    offsets.push(byteLen); pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /Resources << /XObject << /Im0 4 0 R >> >> /MediaBox [0 0 ${w} ${h}] /Contents 5 0 R >>\nendobj\n`);
-    offsets.push(byteLen); pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
-    pushBytes(imgBytes); pushStr("\nendstream\nendobj\n");
-    const contentStream = `q ${w} 0 0 ${h} 0 0 cm /Im0 Do Q`;
-    offsets.push(byteLen); pushStr(`5 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}\nendstream\nendobj\n`);
-    const xrefStart = byteLen; pushStr(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
-    for (let i = 1; i < offsets.length; i++) pushStr(String(offsets[i]).padStart(10, '0') + " 00000 n \n");
-    pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
-
-    return new Blob(parts, { type: 'application/pdf' });
-  }
-
   // ===== UI state, history, presets, seed, comparison, and animation =====
   const STAGES = state.order.slice();
   const SAVE_SEL = '#sidebar input:not([type=file]):not([data-nosave]), #sidebar select:not([data-nosave]), #sidebar textarea:not([data-nosave])';
@@ -4002,6 +4748,13 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
 
   // ----- presets -----
   const DEFAULTS = getSettings(true);
+const BUILTIN_META = {
+  'Wobblelogram': {
+    order: ['interlace', 'texture', 'vignette', 'retro', 'jpeg', 'wave', 'ghost', 'chroma', 'block', 'random', 'edge', 'sort', 'dream', 'vhs', 'dither', 'scan', 'print'],
+    scope: { sort: 'global', chroma: 'global', random: 'color' },
+    seed: 27673
+  }
+};
 const BUILTIN = {
   // --- Existing Presets ---
   
@@ -4112,6 +4865,38 @@ const BUILTIN = {
     en_random: true, mix_random: 50, pixelScatter: 79, scatterRadius: 57, pixelNoise: 123, noiseType: 'color', sliceAmount: 33, sliceAngle: -29, sliceHeight: 19, sliceShift: 46, sliceChroma: 76,
     vhsEnabled: true, vhsStrength: 11, vhsWarp: 0, vhsDropout: 21, vhsDropColor: '#9600b4', vhsColorLoss: 51, vhsBands: 21,
     invertEnabled: true, invertMode: 'targets', invertTolerance: 146, invertColor1: '#ff0055', invertUse1: true, invertColor2: '#00f0ff', invertUse2: true, invertColor3: '#2dff88', invertUse3: true, invertColor4: '#ffff00', invertUse4: false, invertColor5: '#ffffff', invertUse5: false
+  },
+  'Wobblelogram': {
+    masterOverrideSelect: 'none', masterColor: '#00f0ff', masterTolerance: '65',
+    en_interlace: true, mix_interlace: '100', interOffset: '23', interJitter: '7', interDim: '65',
+    en_texture: false, mix_texture: '100', texturePattern: 'plasma', textureBlendMode: 'color-burn',
+    textureScale: '10', textureStrength: '25',
+    en_vignette: false, mix_vignette: '100', vigAmount: '46', vigSize: '11', vigSoft: '100', vigRound: '7', vigX: '47', vigY: '14', vigColor: '#000000',
+    maskEnabled: false, maskColor: '#000000', maskTolerance: '12', maskSoftness: '23', maskKeep: false,
+    retroEnabled: false, mix_retro: '100', retroPalette: 'amiga', retroSwatch1: '#0f0f1a', retroSwatch2: '#ff2e63', retroSwatch3: '#ffd166',
+    retroSwatch4: '#06d6a0', retroSwatch5: '#118ab2', retroSwatch6: '#f1f1f1', retroPixelSize: '27', retroColorCount: '9', retroStrength: '77',
+    en_jpeg: false, mix_jpeg: '100', jpegQuality: '23', jpegCorrupt: '11',
+    waveEnabled: true, mix_wave: '100', waveShape: 'ripple', waveAmp: '40', waveLen: '424', waveAngle: '244', waveTurb: '22',
+    en_ghost: true, mix_ghost: '100', ghostCount: '2', ghostSpacing: '11', ghostAngle: '186', ghostFade: '41', ghostMode: 'screen',
+    en_chroma: true, mix_chroma: '100', aberrationAmount: '64', aberrationAngle: '298', redX: '74', redY: '-29', greenX: '-65', greenY: '7',
+    blueX: '56', blueY: '-13', chromaColor: '#00f0ff', chromaTolerance: '65',
+    blockEnabled: false, mix_block: '100', blockMode: 'crush', blockSize: '73', blockDensity: '85', blockShift: '4',
+    en_random: true, mix_random: '100', pixelScatter: '0', scatterRadius: '1', pixelNoise: '0', noiseType: 'mono',
+    sliceAmount: '13', sliceAngle: '-30', sliceHeight: '11', sliceShift: '9', sliceChroma: '100', randomColor: '#2eff87', randomTolerance: '168',
+    en_edge: true, mix_edge: '100', edgeStrength: '100', edgeThreshold: '15', edgeGlow: '17', edgeColor: '#2dff88', edgeOnly: false,
+    sortEnabled: false, mix_sort: '100', sortDirection: 'vertical', sortThreshold: '65', sortLength: '180', sortAngle: '0', sortMax: '255',
+    sortBy: 'lum', sortReverse: true, sortColor: '#ff0055', sortTolerance: '65',
+    en_dream: false, mix_dream: '100', dreamStyle: 'feedback', dreamStrength: '84', dreamScale: '13', dreamIterations: '5', dreamZoom: '53',
+    vhsEnabled: false, mix_vhs: '100', vhsStrength: '45', vhsWarp: '45', vhsDropout: '35', vhsDropColor: '#9600b4', vhsColorLoss: '55', vhsBands: '18',
+    en_dither: false, mix_dither: '100', ditherMode: 'halftone', ditherLevels: '2', ditherSize: '23', ditherMono: false, ditherInk: '#2dff88',
+    en_scan: false, mix_scan: '100', scanlineIntensity: '39', scanAngle: '1', scanSpacing: '6', scanThick: '10',
+    en_print: false, mix_print: '100', printAberr: '27', printAberrAngle: '346', printCX: '59', printCY: '59', printMX: '10', printMY: '-18',
+    printYX: '-13', printYY: '-59', printKX: '-4', printKY: '3', printMisreg: '4', printRot: '2.6', printScale: '0.3', printGain: '24',
+    printStreak: '76', printStreakAngle: '37', printHalftone: '0', printScreenRot: '38', printDotSize: '15', printPaper: '#ffffff',
+    en_double: false, doubleBlendMode: 'screen', doubleOpacity: '50',
+    invertEnabled: true, invertMode: 'targets', invertTolerance: '35', invertColor1: '#ff0055', invertUse1: true, invertColor2: '#00f0ff',
+    invertUse2: true, invertColor3: '#2dff88', invertUse3: false, invertColor4: '#ffff00', invertUse4: false, invertColor5: '#ffffff', invertUse5: false,
+    en_text: false, textContent: '', textFont: 'Impact, sans-serif', textColor: '#ffffff', textSize: '64', textX: '50', textY: '50'
   }
 };
 
@@ -4129,9 +4914,15 @@ const BUILTIN = {
     if (kind === 'b') {
       const source = BUILTIN[name];
       const v = Object.assign({}, stripCrop(DEFAULTS.v), source);
+      const meta = BUILTIN_META[name];
       if (source.en_random && !('en_grain' in source)) v.en_grain = true;
       if (source.en_random && !('en_slice' in source)) v.en_slice = true;
-      s = { v, order: DEFAULTS.order, scope: DEFAULTS.scope, seed: state.seed };
+      s = {
+        v,
+        order: meta?.order || DEFAULTS.order,
+        scope: meta?.scope || DEFAULTS.scope,
+        seed: meta?.seed ?? state.seed
+      };
     } else {
       const p = loadUser()[name]; if (!p) return;
       const source = p.v || p.settings || p.values || p;
@@ -4186,9 +4977,11 @@ const BUILTIN = {
 
     if (rnd() < 0.5) for (let i = state.order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [state.order[i], state.order[j]] = [state.order[j], state.order[i]]; }
     state.seed = Math.floor(rnd() * 100000); $('seedInput').value = state.seed;
+    updateRippleCenterVisibility(); updateBitBreakerVisibility();
     updateLabels(); syncPanels(); syncDomOrder(); renderStack();
     state.suspend = false; renderPipeline(); pushHistory();
   });
+  $('quickRandomizeBtn').addEventListener('click', () => $('randomBtn').click());
 
   // ----- reset studio (extends the original handler) -----
   $('resetAllBtn').addEventListener('click', () => { state.order = DEFAULTS.order.slice(); applySettings(DEFAULTS); pushHistory(); });
@@ -4220,7 +5013,7 @@ const BUILTIN = {
       }
       state.seed = baseSeed; state.animF = undefined;
       const stream = ac.captureStream(0), track = stream.getVideoTracks()[0];
-      const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8e6 }), chunks = [];
+      const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: VIDEO_BITRATE }), chunks = [];
       rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
       const done = new Promise(r => { rec.onstop = r; });
       rec.start();
@@ -4247,7 +5040,6 @@ const BUILTIN = {
   }
   async function renderImageBlob(format, progress) {
     const c = await renderExportCanvasAsync(f => progress?.(f, 'RENDERING IMAGE'));
-    if (format === 'pdf') return createPdfBlob(c);
     return canvasBlob(c, format === 'jpg' ? 'image/jpeg' : 'image/png', parseInt($('exportQuality').value, 10) / 100);
   }
   async function requestExport(kind, format) {
@@ -4265,8 +5057,8 @@ const BUILTIN = {
   }
 
   $('exportPngBtn').addEventListener('click', () => requestExport('image', 'png'));
+  $('quickExportPngBtn').addEventListener('click', () => $('exportPngBtn').click());
   $('exportJpgBtn').addEventListener('click', () => requestExport('image', 'jpg'));
-  $('exportPdfBtn').addEventListener('click', () => requestExport('image', 'pdf'));
 
   $('webmBtn').addEventListener('click', () => requestExport('video'));
 
@@ -4303,7 +5095,15 @@ const BUILTIN = {
     if (isFinite(+p.seed)) out.seed = Math.max(0, Math.min(999999, Math.floor(+p.seed)));
     return out;
   }
-  const builtinFull = name => ({ v: Object.assign({}, stripCrop(DEFAULTS.v), BUILTIN[name]), order: DEFAULTS.order.slice(), scope: DEFAULTS.scope, seed: 1337 });
+  const builtinFull = name => {
+    const meta = BUILTIN_META[name];
+    return {
+      v: Object.assign({}, stripCrop(DEFAULTS.v), BUILTIN[name]),
+      order: (meta?.order || DEFAULTS.order).slice(),
+      scope: { ...(meta?.scope || DEFAULTS.scope) },
+      seed: meta?.seed ?? 1337
+    };
+  };
   function downloadPresets(map, file) {
     saveBlob(new Blob([JSON.stringify({ app: 'GlitchRip', version: 3, presets: map }, null, 1)], { type: 'application/json' }), file);
   }
@@ -4312,6 +5112,16 @@ const BUILTIN = {
     const name = v.slice(2), p = v[0] === 'b' ? builtinFull(name) : loadUser()[name];
     if (!p) return;
     downloadPresets({ [name]: p }, 'GlitchRip_preset_' + name.replace(/[^\w-]+/g, '_') + '.json'); pmsg('Exported “' + name + '”');
+  });
+  $('quickPresetExportBtn').addEventListener('click', () => {
+    const name = $('quickPresetName').value.trim();
+    if (!name) { $('quickPresetName').focus(); return; }
+    const preset = getSettings(false);
+    preset.v = stripCrop(preset.v);
+    downloadPresets({ [name]: preset }, 'GlitchRip_preset_' + (name.replace(/[^\w-]+/g, '_') || 'Preset') + '.json');
+    $('quickPresetName').value = '';
+    updateQuickExportLabels();
+    closeQuickExportMenu();
   });
   $('presetExportAllBtn').addEventListener('click', () => {
     const u = loadUser(), n = Object.keys(u).length;
