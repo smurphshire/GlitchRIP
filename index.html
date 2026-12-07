@@ -457,6 +457,9 @@
   body[data-theme="cmyk"]{--accent:#62b9c3;--accent-alt:#d66f9b;--accent-button:#aaa;--accent-button-hover:#ccc;--action-button:#dfc763;--action-button-hover:#ead67e;--danger:#d66f9b;--slider-dot:#d66f9b;--brand-glitch-1:#aaa;--brand-glitch-2:#aaa;--brand-glitch-3:#aaa;--brand-r:#62b9c3;--brand-i:#d66f9b;--brand-p:#dfc763}
   body[data-theme="aqua"]{--accent:#0e94fa;--accent-alt:#81d8d6;--accent-button:#81d8d6;--accent-button-hover:#a6e8e6;--danger:#f6dda3;--slider-dot:#81d8d6;--brand-glitch-1:#81d8d6;--brand-glitch-2:#81d8d6;--brand-glitch-3:#81d8d6;--brand-r:#0e94fa;--brand-i:#0e94fa;--brand-p:#0e94fa}
   body[data-theme="monochrome"]{--accent:#decca2;--slider-dot:#decca2;--accent-alt:#fff;--accent-button:#aaa;--accent-button-hover:#c0e4c0;--danger:#999;--danger-hover:#d08aa8;--brand-glitch-1:#c0e4c0;--brand-glitch-2:#c0e4c0;--brand-glitch-3:#c0e4c0;--brand-r:#aaa;--brand-i:#aaa;--brand-p:#aaa}
+  body[data-theme="light"]{--bg-dark:#f1f1f1;--bg-panel:#e8e8e8;--bg-card:#dedede;--border:#b8b8b8;--text-main:#262626;--text-muted:#5f5f5f;--accent:#37545b;--accent-alt:#333;--accent-button:#c2c2c2;--accent-button-hover:#89a088;--danger:#835151;--danger-hover:#733333;--slider-dot:#59502d;--brand-glitch-1:#666;--brand-glitch-2:#666;--brand-glitch-3:#666;--brand-r:#333;--brand-i:#333;--brand-p:#333}
+  body[data-theme="light"] .brand-header,
+  body[data-theme="light"] #empty-state{--brand-glitch-1:#555;--brand-glitch-2:#555;--brand-glitch-3:#555;--brand-r:#000000;--brand-i:#000000;--brand-p:#000000}
   .brand-header{padding:16px 20px}
   .brand-title{background:none;font-size:17px;letter-spacing:3px;font-weight:800}
   .brand-glitch .brand-color-1{color:var(--brand-glitch-1);-webkit-text-fill-color:var(--brand-glitch-1)}
@@ -490,6 +493,7 @@
   input[type=range]::-moz-range-thumb{width:12px;height:12px;border:none;border-radius:50%;background:var(--slider-dot)}
   .toggle-pill button.active{background:color-mix(in srgb,var(--accent) 10%,transparent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
   #viewport-wrapper{background-image:none;background-color:var(--bg-dark)}
+  body[data-theme="light"] #viewport-wrapper{background-color:#999}
   #topbar{background:var(--bg-dark)}
   #empty-state{background:transparent;border-color:var(--border)}
   #empty-state h2{color:var(--text-main);letter-spacing:3px}
@@ -1776,6 +1780,7 @@
               <label class="settings-label" for="themeSelect">UI theme</label>
               <select id="themeSelect">
                 <option value="monochrome" selected>Basic</option>
+                <option value="light">Light</option>
                 <option value="amber">Amber</option>
                 <option value="lime">Lime</option>
                 <option value="rust">Rust</option>
@@ -1844,7 +1849,7 @@ Canvas and top bar
   export sizes, image dimensions, and original filename. Estimates are
   approximate and actual file sizes may vary. Inside the settings you can
   also choose a UI theme or open this Help guide. 
-  Available UI themes are Basic (monochrome), Amber, Lime, Rust, Aqua, 
+  Available UI themes are Basic (monochrome), Light, Amber, Lime, Rust, Aqua, 
   RGB, and CMYK. Themes change the app's interface colors, not the 
   image effect settings.
 
@@ -1916,7 +1921,7 @@ Warp Distortion FX
   Bends the image into waves, bands, or ripples. Choose Sine, Stepped
   Bands, or Radial Ripple; Amplitude, Wavelength, Angle, and
   Turbulence control the distortion. Radial Ripple also uses Center X
-  and Center Y.
+  and Center Y so you can offset the ripple center.
 
 Bokeh Blur FX
   Turns bright spots into soft circles or other shapes, like out-of-
@@ -1990,7 +1995,7 @@ Dither &amp; Halftone FX
 
 Print Error FX
   Makes a color print look misregistered or uneven, with shifted ink
-  plates, spreading dots, or faded patches. Adjust channel offsets,
+  plates, spreading dots, or banding patches. Adjust channel offsets,
   aberration, plate misregistration/rotation/scale, dot gain,
   starvation streaks, halftone amount/rotation/dot size, Paper Tone,
   and the stencil effect feature.
@@ -2002,9 +2007,7 @@ CRT Scanlines FX
 
 VHS Tape Damage FX
   Mimics worn videotape with tracking wobble, missing signal, color
-  loss, and noisy bands. Rot/Tracking Damage, Warp Distortion, Signal
-  Dropout, Dropout Bar Color, Color Loss, and Damage Bands/Density
-  shape the damage.
+  loss, and noisy bands. Use Bands/Density to shape the damage.
 
 Vignette FX
   Darkens or colors the edges to draw attention to a chosen part of
@@ -2056,11 +2059,14 @@ Export VID
   Video Format offers WebM (VP9/VP8), MP4 (H.264), and MOV (H.264).
   Animated Glitch Density chooses a new random seed every frame,
   every four frames, or never (steady seed). Engage Full Distortion
-  Flux animates supported effect controls through a smooth loop.
-  Loop Start Offset sets how much of those controls is active at the
-  loop boundary: 0% minimizes their effect; higher values retain
-  more. The video uses the same filename prefix and timestamp
-  convention.
+  Flux animates supported position controls and ramps effect Strength,
+  Threshold, and Intensity sliders from zero to their configured values
+  and back. Pixelator, Dither/Halftone, Block, and Print screen effects
+  ramp their cell or block size from its minimum instead to achieve a 
+  full dynamic glitch video effect. Loop Start Offset sets how much 
+  of those controls is active at the loop boundary: 0% minimizes their 
+  effect; higher values retain more. The video uses the same filename 
+  prefix and timestamp convention.
 
 
 DEPENDENCIES
@@ -3403,7 +3409,11 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
 
   // ===== RENDER ENGINE: ordered stages, per-stage mix, cached for fast preview =====
   let RS = 1;
-  const ANIM_IDS = new Set(['aberrationAmount','redX','redY','greenX','greenY','blueX','blueY','printAberr','printCX','printCY','printMX','printMY','printYX','printYY','printKX','printKY','printMisreg','ghostSpacing','waveAmp','vhsWarp','interOffset','sliceShift','bokehRadius']);
+  const ANIM_IDS = new Set([
+    'aberrationAmount','redX','redY','greenX','greenY','blueX','blueY','printAberr','printCX','printCY','printMX','printMY','printYX','printYY','printKX','printKY','printMisreg','ghostSpacing','waveAmp','vhsWarp','interOffset','sliceShift','bokehRadius',
+    'sortThreshold','sortLength','textureStrength','dreamStrength','vhsStrength','vhsDropout','vhsBands','bokehThreshold','bokehRing','bitThreshold','analogAmount','scanlineIntensity','edgeStrength','edgeThreshold','pixelNoise','pixelScatter','blockDensity','jpegCorrupt','ghostCount','printStreak','printHalftone'
+  ]);
+  const FLUX_SIZE_IDS = new Set(['retroPixelSize','ditherSize','blockSize','printDotSize']);
   const stageCache = [];
   const hash32 = id => [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7);
   function hs(s) { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
@@ -3442,7 +3452,12 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
     const outData = octx.createImageData(w, h);
     const dst = outData.data;
     dst.set(src);
-    const $v = id => { const b = parseInt(document.getElementById(id).value, 10); return ANIM_IDS.has(id) ? b * af : b; };
+    const $v = id => {
+      const el = document.getElementById(id), b = parseInt(el.value, 10);
+      if (ANIM_IDS.has(id)) return b * af;
+      if (FLUX_SIZE_IDS.has(id)) return parseInt(el.min, 10) + (b - parseInt(el.min, 10)) * af;
+      return b;
+    };
     const pxv = id => { const v = $v(id), s = Math.round(v * RS); return v !== 0 && s === 0 ? Math.sign(v) : s; };
     const stages = {};
 
@@ -3450,8 +3465,9 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
     // 1. PIXEL SORTING MODULATED COLOR TARGETING
     if (document.getElementById('sortEnabled').checked) {
       const dir = document.getElementById('sortDirection').value;
-      const thresh = parseInt(document.getElementById('sortThreshold').value, 10);
+      const thresh = $v('sortThreshold');
       const maxLen = pxv('sortLength');
+      if (maxLen <= 0) return;
       const sortBy = document.getElementById('sortBy').value;
       const sortRev = document.getElementById('sortReverse').checked;
       const sortMax = $v('sortMax');
@@ -3598,7 +3614,7 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
 
     stages.random = (rand) => {
     // 3. PIXEL SCATTER
-    const scatterPct = parseInt(document.getElementById('pixelScatter').value, 10) / 100;
+    const scatterPct = $v('pixelScatter') / 100;
     const scatterRad = pxv('scatterRadius');
     if (scatterPct > 0) {
       const snap = new Uint8ClampedArray(dst);
@@ -3619,7 +3635,7 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
     };
 
     stages.grain = (rand) => {
-    const noiseAmt = parseInt(document.getElementById('pixelNoise').value, 10);
+    const noiseAmt = $v('pixelNoise');
     if (noiseAmt <= 0) return;
     const type = $('noiseType').value, snap = new Uint8ClampedArray(dst);
     const edgeOnly = $('grainVignette').checked, falloff = Math.max(0.01, $('grainVignetteAmount').value / 100);
@@ -3754,8 +3770,8 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
     stages.bokeh = rand => {
       const radius = pxv('bokehRadius');
       if (radius < 1) return;
-      const threshold = $('bokehThreshold').value * 2.55, gain = $('bokehGain').value / 10;
-      const ring = $('bokehRing').value / 100, fringe = pxv('bokehFringe'), shape = $('bokehShape').value;
+      const threshold = $v('bokehThreshold') * 2.55, gain = $('bokehGain').value / 10;
+      const ring = $v('bokehRing') / 100, fringe = pxv('bokehFringe'), shape = $('bokehShape').value;
       const factor = Math.min(1, 1400 / Math.max(w, h));
       const bw = Math.max(1, Math.round(w * factor)), bh = Math.max(1, Math.round(h * factor));
       const radiusScaled = Math.max(1, radius * bw / w), source = new Uint8ClampedArray(dst);
@@ -3892,7 +3908,7 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
     };
 
     stages.bitbreaker = () => {
-      const snap = new Uint8ClampedArray(dst), mode = $('bitMode').value, amount = $('bitThreshold').value | 0;
+      const snap = new Uint8ClampedArray(dst), mode = $('bitMode').value, amount = $v('bitThreshold');
       const plane = $('bitPlane').value | 0, bit = 1 << plane, invert = $('bitInvert').checked, swap = $('bitSwap').checked;
       if (mode === 'stride') {
         const count = w * h, stride = w + (parseInt($('bitStride').value, 10) * Math.max(1, RS) | 0);
@@ -3935,7 +3951,7 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
     };
 
     stages.analog = rand => {
-      const amount = $('analogAmount').value / 100, mode = $('analogMode').value;
+      const amount = $v('analogAmount') / 100, mode = $('analogMode').value;
       if (amount <= 0) return;
       const snap = new Uint8ClampedArray(dst), frequency = Math.max(1, $('analogFrequency').value | 0);
       if (mode === 'rutt') {
@@ -4004,7 +4020,7 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
 
     stages.texture = () => {
       // 6. PROCEDURAL TEXTURE BLEND
-      const textureStrength = Number($('textureStrength').value) / 100;
+      const textureStrength = $v('textureStrength') / 100;
       if (textureStrength <= 0) return;
 
       const field = getTextureField(w, h);
@@ -4030,7 +4046,7 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
     // Every pass samples a slightly zoomed-in version of the previous pass.
     // The feedback is then locally enhanced, so small structures accumulate
     // and grow over successive passes instead of being sinusoidally displaced.
-    const dreamStrength = parseInt(document.getElementById('dreamStrength').value, 10) / 100;
+    const dreamStrength = $v('dreamStrength') / 100;
     if (dreamStrength > 0) {
       const original = new Uint8ClampedArray(dst);
       let working = new Uint8ClampedArray(dst);
@@ -4108,7 +4124,7 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
     if (document.getElementById('retroEnabled').checked) {
       const pixelSize = pxv('retroPixelSize');
       const colorCount = parseInt(document.getElementById('retroColorCount').value, 10);
-      const strength = parseInt(document.getElementById('retroStrength').value, 10) / 100;
+      const strength = $v('retroStrength') / 100;
       const paletteName = document.getElementById('retroPalette').value;
       const fromSwatches = () => [1, 2, 3, 4, 5, 6].map(n => { const c = hexToRgb(document.getElementById('retroSwatch' + n).value); return [c.r, c.g, c.b]; });
       let palette = paletteName === 'swatches' ? fromSwatches() : (PALETTES[paletteName] || PALETTES.pico8);
@@ -4183,12 +4199,12 @@ if (invBox) invBox.style.display = document.getElementById('invertMode')?.value 
     stages.vhs = (rand) => {
     // 9. VHS ROT — waveform tracking damage, chroma loss, and signal dropouts.
     if (document.getElementById('vhsEnabled').checked) {
-      const rot = parseInt(document.getElementById('vhsStrength').value, 10) / 100;
+      const rot = $v('vhsStrength') / 100;
       const warp = $v('vhsWarp') / 100;   // independent waveform-warp amount
-      const dropout = parseInt(document.getElementById('vhsDropout').value, 10) / 100;
+      const dropout = $v('vhsDropout') / 100;
       const colorLoss = parseInt(document.getElementById('vhsColorLoss').value, 10) / 100;
       const dropCol = hexToRgb(document.getElementById('vhsDropColor').value);   // color of the 'static' dropout bars
-      const bandCount = parseInt(document.getElementById('vhsBands').value, 10);
+      const bandCount = $v('vhsBands');
       const snap = new Uint8ClampedArray(dst);
       const waveform = new Float32Array(h);
       const phase = (state.seed % 10007) * 0.001;
